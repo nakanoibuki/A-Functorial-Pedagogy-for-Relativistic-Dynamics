@@ -1,0 +1,349 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{20,68,108}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{12pt}
+\linespread{1.15}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{example}[definition]{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+
+\newcommand{\Cat}[1]{\mathbf{#1}}
+\newcommand{\Gal}{\Cat{Gal}}
+\newcommand{\Barg}{\Cat{Barg}}
+\newcommand{\Poin}{\Cat{Poin}}
+\newcommand{\Lor}{\Cat{Lor}}
+\newcommand{\Symp}{\Cat{Symp}}
+\newcommand{\Quant}{\Cat{Quant}}
+\newcommand{\Hilb}{\Cat{Hilb}}
+\newcommand{\BGkin}{\mathbf{B}G_{\mathrm{kin}}}
+\newcommand{\BGdyn}{\mathbf{B}G_{\mathrm{dyn}}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Kkin}{\mathcal{K}_{\mathrm{kin}}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\lie}[1]{\mathfrak{#1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\id}{\mathrm{id}}
+
+\title{\textbf{A Functorial Pedagogy for Relativistic Dynamics:\\
+Uniting Kinematics, Symmetry, and Symplectic Mechanics}}
+
+\author{[Author Name]\\[2pt]\small [Affiliation / Contact Email]}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In advanced undergraduate physics courses, inertial-frame kinematics, spacetime symmetry, and Hamiltonian mechanics are often taught separately, leaving the transition from Newtonian momentum $\mathbf{p}=m\mathbf{v}$ to relativistic momentum $\mathbf{p}=\gamma m\mathbf{v}$ to rely on collision thought experiments or ``velocity-dependent mass.'' Focusing on a free spin-0 massive particle in flat spacetime, we propose a unified pedagogical framework organized around a \emph{lifting square} connecting four structures: inertial-frame kinematics represented by the pair groupoid $\Kcal$ on the set $\mathcal{O}$ of inertial coordinate charts (where $\mathcal{O}$ is a left $G_{\mathrm{kin}}$-torsor), kinematic symmetry $\BGkin$ ($\mathrm{Gal}(3)$ or $\mathrm{ISO}^+(1,3)$), dynamical symmetry $\BGdyn$ ($\mathrm{Barg}(3)$ or $\mathrm{ISO}^+(1,3)$), and Hamiltonian dynamics in the prequantum category $\Quant$ together with its classical forgetful projection $U:\Quant\to\Symp$. Synthesizing Gaio and Rizzuti's kinematic groupoid, Souriau's evolution space and equivariant momentum maps, and Jordan's bracket-relation derivation, we show how the structural divide appears in the diagram: non-relativistic physics has a non-trivial central extension $p:\mathrm{Barg}(3)\to\mathrm{Gal}(3)$, and in any non-zero mass ($m>0$) prequantum realization $\rho_{\mathrm{pre}}$ cannot factor through $p$; in special relativity, $H^2(\lie{poin}(3);\mathbb{R})=0$ eliminates real Lie-algebra central extensions, allowing $G_{\mathrm{dyn}}=G_{\mathrm{kin}}$ for spin-0 particles. Under standard translations and rotations on $T^*\mathbb{R}^3$ (positive-energy branch, fixed $m>0$), the Poincar\'e realization $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$ is unique up to natural isomorphism, yielding $H=\sqrt{\mathbf{p}^2c^2+m^2c^4}$ and $\mathbf{p}=\gamma m\mathbf{v}$, and connects to Newtonian mechanics as $c\to\infty$ via an 11D Lie-algebra contraction and compact-uniform convergence of the induced 10D classical action maps.
+\end{abstract}
+
+\noindent\textbf{Keywords:} special relativity, symplectic mechanics, category theory in physics, groupoid, torsor, prequantization, momentum map, natural isomorphism, In\"on\"u--Wigner contraction, physics education
+
+%======================================================================
+\section{Introduction: A Lifting Diagram for Relativistic Mechanics}
+%======================================================================
+
+When upper-division undergraduate students first encounter relativistic dynamics, they have typically studied three pillars of mechanics in isolation: reference-frame kinematics (time, position, and velocity transformations), spacetime symmetry groups, and Hamiltonian phase-space mechanics on $(T^*\mathbb{R}^3, \omega = \sum_i \dd q_i\wedge\dd p_i)$. Bridging these pillars in the classroom often relies on ad-hoc grazing collision arguments or the historically misleading concept of ``relativistic mass'' $m(v)=\gamma m$.
+
+Focusing on a free spin-0 massive particle in flat spacetime, the central thesis of this paper is that \textbf{kinematics, spacetime symmetry, dynamical symmetry, and Hamiltonian mechanics fit together into a single lifting diagram} (Figure~\ref{fig:lifting_square_en}). Because the Bargmann central generator $J_M\equiv m$ has a vanishing Hamiltonian vector field ($X_{J_M}=0$) on classical phase space alone, $\rho_{\mathrm{Ham}}$ factors through the quotient $\mathrm{Gal}(3)$ in $\Symp$. Working in Kostant--Souriau's \textbf{prequantum category $\Quant$} (circle bundles $(Y,\alpha)\to(M,\omega)$, forgetting via $U:\Quant\to\Symp$) reveals the central extension cleanly: group-theoretically, $\mathrm{Barg}(3)\to\mathrm{Gal}(3)$ is a non-trivial central extension; in a fixed-mass prequantum realization, the center acts by $s\mapsto e^{-im\zeta/\hbar}s$, so any $m>0$ realization detects the extension non-trivially (cannot factor through $p$), whereas in general a prequantum realization with vanishing central charge ($J_M\equiv 0$) has trivial central action and descends to $\mathrm{Gal}(3)$ without trivializing the group extension itself (massless $m=0$ particles lie outside the free-particle model $H_{\mathrm{cl}}=\mathbf{p}^2/(2m)$ treated here).
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(154,68)
+  % Top-left: BG_kin
+  \put(2,48){\colorbox{primary!8}{\framebox(54,15){\shortstack{\small\textbf{Kinematic Symmetry}: $\BGkin$\\[-1pt]\footnotesize $\mathrm{Gal}(3)$ / $\mathrm{ISO}^+(1,3)$ (10D)}}}}
+  % Top-right: BG_dyn
+  \put(98,48){\colorbox{primary!8}{\framebox(54,15){\shortstack{\small\textbf{Dynamical Symmetry}: $\BGdyn$\\[-1pt]\footnotesize $\mathrm{Barg}(3)$ (11D) / $\mathrm{ISO}^+(1,3)$}}}}
+  % Bottom-left: K
+  \put(2,4){\colorbox{primary!8}{\framebox(54,15){\shortstack{\small\textbf{Kinematics}: $\Kcal$ (Pair Grpd.)\\[-1pt]\footnotesize Inertial charts $\mathcal{O}$ ($G_{\mathrm{kin}}$-torsor)}}}}
+  % Bottom-right: Quant -> Symp
+  \put(98,4){\colorbox{primary!8}{\framebox(54,15){\shortstack{\small\textbf{Dynamics}: $\Quant$ ($\xrightarrow{U}\Symp$)\\[-1pt]\footnotesize Prequantum bundle / $\Mcal$}}}}
+
+  % Top edge: BG_dyn -> BG_kin
+  \put(96,55){\vector(-1,0){38}}
+  \put(60,57){\footnotesize $p$ (central ext.\ proj.)}
+  \put(61,51){\scriptsize $p=\id$ in relativity}
+
+  % Left edge: K -> BG_kin
+  \put(31,21){\vector(0,1){25}}
+  \put(0,34){\footnotesize $\Phi:\Kcal\to\BGkin$}
+  \put(0,29){\scriptsize (read group element)}
+
+  % Right edge: BG_dyn -> Quant
+  \put(125,46){\vector(0,-1){25}}
+  \put(127,34){\footnotesize $\rho_{\mathrm{pre}}:\BGdyn\to\Quant$}
+  \put(127,29){\scriptsize (forgets to $\rho_{\mathrm{Ham}}$)}
+
+  % Bottom edge: K -> Quant
+  \put(58,11){\vector(1,0){38}}
+  \put(61,13){\footnotesize $F_{\mathrm{pre}}:\Kcal\to\Quant$}
+  \put(60,6){\scriptsize ($F_{\mathrm{pre}}\cong\rho_{\mathrm{pre}}\circ\widetilde{\Phi}$)}
+
+  % Diagonal dotted arrow: K -> BG_dyn
+  \qbezier[26](58,20)(77,33)(96,46)
+  \put(93,44){\vector(3,2){4}}
+  \put(68,35){\footnotesize $\widetilde{\Phi}$}
+  \put(73,26){\scriptsize (lift: $p\circ\widetilde{\Phi}=\Phi$)}
+\end{picture}
+\caption{The core pedagogical architecture: a lifting square uniting inertial-frame kinematics ($\Kcal$), kinematic spacetime symmetry ($\BGkin$), dynamical symmetry ($\BGdyn$), and prequantum/symplectic mechanics ($\Quant\xrightarrow{U}\Symp$). In any non-zero mass ($m>0$) prequantum realization, the Bargmann center acts non-trivially on the $U(1)$ fiber, making Galilean mechanics a genuine lifting square; for spin-0 relativistic particles, $p=\id$ collapses the top edge into a triangle.}
+\label{fig:lifting_square_en}
+\end{figure}
+
+\subsection*{Relation to Prior Work}
+
+Our framework synthesizes three distinct traditions in mathematical physics and physics education, tailored to the pedagogical mission of the \emph{European Journal of Physics}:
+\begin{itemize}
+  \item \textbf{Kinematics vertex ($\Kcal$):} Gaio and Rizzuti \cite{rizzuti2022} formulated the principle of relativity categorically by constructing categories $\Gal$ and $\Lor$ whose objects are inertial frames and whose morphisms are boosts, formulating the $c\to\infty$ limit as a functor $\Lor\to\Gal$. Inspired by their framework, we consider a self-contained velocity-only quotient model $\Kkin$ obtained by quotienting out spacetime translations and spatial rotations.
+  \item \textbf{Symmetry $\to$ Dynamics edge ($\rho_{\mathrm{pre}},\rho_{\mathrm{Ham}}$):} Souriau \cite{souriau1997} (see also the recent exposition by de Saxc\'e and Marle \cite{desaxce2026}) classified classical and relativistic dynamical systems via symplectic spaces of motions, equivariant momentum maps, prequantization, and Lie algebra cohomology. In an explicitly pedagogical setting, Jordan \cite{jordan2016} showed how Galilean and Poincar\'e Poisson-bracket relations constrain particle Hamiltonians.
+  \item \textbf{The Lifting Square and Passive Frame Changes ($F, F_{\mathrm{pre}}$):} We bridge these traditions by retaining full inertial coordinate charts (the left $G_{\mathrm{kin}}$-torsor $\mathcal{O}$), distinguishing kinematic symmetry $G_{\mathrm{kin}}$ from dynamical symmetry $G_{\mathrm{dyn}}$, and reconciling passive frame transformations $F(\varphi_{O'O})=\tau_{O'}^{-1}\circ\tau_O$ with the standard Hamiltonian action $\rho_{\mathrm{Ham}}$ on a common model phase space.
+\end{itemize}
+
+%======================================================================
+\section{Kinematics (\texorpdfstring{$\Kcal$}{K}), Kinematic Symmetry (\texorpdfstring{$\BGkin$}{BG\_kin}), and Dynamical Symmetry (\texorpdfstring{$\BGdyn$}{BG\_dyn})}
+%======================================================================
+
+\subsection{Inertial Charts as a Left \texorpdfstring{$G_{\mathrm{kin}}$}{G\_kin}-Torsor and Pair Groupoid \texorpdfstring{$\Kcal$}{K}}
+
+Let $E$ denote four-dimensional spacetime (Galilean or Minkowski spacetime). An \emph{inertial coordinate frame} is a global chart $\psi_O: E \xrightarrow{\sim} \mathbb{R}^4$ bringing the spacetime metric or simultaneity structure into standard form, and let $\mathcal{O}$ be the set of all such charts. For any two inertial frames $O, O'\in\mathcal{O}$, the coordinate transition
+\begin{equation}\label{eq:coord_trans}
+  \varphi_{O'O} := \psi_{O'}\circ\psi_O^{-1} : \mathbb{R}^4 \longrightarrow \mathbb{R}^4
+\end{equation}
+is a unique element of the ten-dimensional \textbf{kinematic symmetry group} $G_{\mathrm{kin}}$---either $\mathrm{Gal}(3)$ or $\mathrm{ISO}^+(1,3)$. Conversely, every $g\in G_{\mathrm{kin}}$ maps $\psi_O$ to $g\circ\psi_O$. Thus $\mathcal{O}$ is a \textbf{principal homogeneous space (left $G_{\mathrm{kin}}$-torsor)}.
+
+In the non-relativistic regime, the 11-dimensional Bargmann group $\mathrm{Barg}(3)$ acts trivially on spacetime via its central generator $M$, so $\mathcal{O}$ is \emph{not} a $\mathrm{Barg}(3)$-torsor. We therefore distinguish $G_{\mathrm{kin}}$ from the \textbf{dynamical symmetry group} $G_{\mathrm{dyn}}$ ($\mathrm{Barg}(3)$ or $\mathrm{ISO}^+(1,3)$), linked by the canonical projection $p: G_{\mathrm{dyn}}\to G_{\mathrm{kin}}$.
+
+The torsor $\mathcal{O}$ defines the \textbf{kinematic pair groupoid} $\Kcal$: objects are inertial frames $O\in\mathcal{O}$, morphisms $O\to O'$ consist of the unique coordinate change $\varphi_{O'O}$, composition encodes successive frame changes and velocity addition, and invertibility $\varphi_{OO'}=\varphi_{O'O}^{-1}$ expresses the principle of relativity. Reading off $\varphi_{O'O}\in G_{\mathrm{kin}}$ defines an exact functor $\Phi:\Kcal\to\BGkin$. Let $H_0 := \mathbb{R}^4\rtimes SO(3)\subset G_{\mathrm{kin}}$ be the subgroup of spacetime translations and spatial rotations. Under the left $H_0$-action on $\mathcal{O}$ (fixing $O_0\in\mathcal{O}$ identifies $\mathcal{O}\cong G_{\mathrm{kin}}$), the velocity space is the left-action orbit space (right coset space) $\mathcal{I} := H_0\backslash\mathcal{O} \cong H_0\backslash G_{\mathrm{kin}}$. The inversion map $g\mapsto g^{-1}$ identifies $H_0\backslash G_{\mathrm{kin}}$ diffeomorphically with the standard left coset space $G_{\mathrm{kin}}/H_0$ ($\mathbb{R}^3$ in Galilean kinematics; hyperbolic 3-space $SO^+(1,3)/SO(3)\cong H^3$ in special relativity), yielding a concrete velocity-only pair-groupoid quotient model $\Kkin$ inspired by Gaio and Rizzuti \cite{rizzuti2022} (each $H_0$-orbit representing an inertial velocity class) via a forgetful functor $\pi:\Kcal\to\Kkin$. Because $\Kkin$ discards translations and rotations---and non-collinear Lorentz boosts compose with a Thomas--Wigner rotation $R(\mathbf{u},\mathbf{v})\in SO(3)$---one cannot canonically recover $\BGkin$ or a symplectic realization from $\Kkin$ alone without a non-canonical choice of frame representatives.
+
+\subsection{Lie Algebras and Cohomology: Bargmann vs.\ Poincar\'e}
+
+Both $\lie{gal}(3)$ and $\lie{poin}(3)$ share the rotation and translation brackets
+\begin{equation}\label{eq:common_brackets}
+  [J_i, J_j] = \epsilon_{ijk}J_k, \quad [J_i, P_j] = \epsilon_{ijk}P_k, \quad [J_i, K_j] = \epsilon_{ijk}K_k, \quad [P_i, P_j] = [P_i, H] = [J_i, H] = 0.
+\end{equation}
+Their structural divergence lies in the boost brackets and in $H^2(\lie{g}_{\mathrm{kin}};\mathbb{R})$ (via the Hochschild--Serre decomposition for $\lie{so}(3)\ltimes\lie{a}_{\mathrm{gal}}$ and $\lie{so}(1,3)\ltimes\mathbb{R}^{1,3}$):
+\begin{enumerate}
+  \item \textbf{Non-relativistic ($H^2(\lie{gal}(3);\mathbb{R})\cong\mathbb{R}$, 11D $\lie{barg}(3)$):} Because $[K_i,P_j]=0$ in $\lie{gal}(3)$, the normalized $\lie{so}(3)$-invariant 2-cocycle $\Sigma_0(K_i,P_j)=\delta_{ij}$ cannot be eliminated by shifting generators, yielding the standard non-trivial one-dimensional Bargmann central extension $\lie{barg}(3)=\lie{gal}(3)\oplus_{\Sigma_0}\mathbb{R}M$:
+  \begin{equation}\label{eq:barg_abstract}
+    \lie{barg}(3):\qquad [K_i, K_j] = 0, \qquad [K_i, P_j] = \delta_{ij}M, \qquad [K_i, H] = P_i, \qquad [M, \cdot] = 0.
+  \end{equation}
+  Only when we specify a fixed-mass realization ($J_M\equiv m>0$) does the physical mass enter, yielding $\{K_i,K_j\}=0$, $\{K_i,P_j\}=m\delta_{ij}$, $\{K_i,H\}=P_i$. Because $H^2\neq 0$, no group-homomorphism section $\mathbf{B}\mathrm{Gal}(3)\to\mathbf{B}\mathrm{Barg}(3)$ exists; lifting $\Phi:\Kcal\to\mathbf{B}\mathrm{Gal}(3)$ to $\widetilde{\Phi}:\Kcal\to\mathbf{B}\mathrm{Barg}(3)$ requires a non-canonical choice of central gauge on each frame, distinct from fixing $J_M\equiv m$ in the dynamical representation.
+  \item \textbf{Relativistic ($H^2(\lie{poin}(3);\mathbb{R})=0$, 10D $\lie{poin}(3)$):} Because $\lie{so}(1,3)$ is semisimple and $\mathbb{R}^{1,3}$ admits no non-zero Lorentz-invariant antisymmetric 2-forms, $H^2(\lie{poin}(3);\mathbb{R})=0$ \cite{souriau1997,desaxce2026}. Any constant 2-cocycle $\Sigma(X,Y)=\alpha([X,Y])$ is removed by shifting
+  \begin{equation}\label{eq:cocycle_shift_en}
+    \widetilde{J}_X := J_X + \alpha(X),
+  \end{equation}
+  since $\{\widetilde{J}_X,\widetilde{J}_Y\}=\{J_X,J_Y\}=J_{[X,Y]}+\alpha([X,Y])=\widetilde{J}_{[X,Y]}$. Note that $H^2(\lie{poin}(3);\mathbb{R})=0$ rules out non-trivial \emph{real Lie-algebra central extensions}, not global topological covers such as the universal double cover $\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})\to\mathrm{ISO}^+(1,3)$ (kernel $\mathbb{Z}_2$, essential for half-integer spin). For spin-0 particles, $2\pi$ rotations act trivially, so we choose $G_{\mathrm{dyn}}=G_{\mathrm{kin}}=\mathrm{ISO}^+(1,3)$ ($p=\id$, $\widetilde{\Phi}=\Phi$), with
+  \begin{equation}\label{eq:poin_brackets}
+    \lie{poin}(3):\qquad [K_i, K_j] = -\frac{1}{c^2}\epsilon_{ijk}J_k, \qquad [K_i, P_j] = \frac{H}{c^2}\delta_{ij}, \qquad [K_i, H] = P_i.
+  \end{equation}
+\end{enumerate}
+
+%======================================================================
+\section{Prequantum and Symplectic Realizations (\texorpdfstring{$\rho_{\mathrm{pre}}, \rho_{\mathrm{Ham}}$}{rho\_pre, rho\_Ham}) and Frame Changes (\texorpdfstring{$F, F_{\mathrm{pre}}$}{F, F\_pre})}
+%======================================================================
+
+\subsection{Symmetry \texorpdfstring{$\to$}{->} Dynamics (\texorpdfstring{$\rho_{\mathrm{pre}}:\BGdyn\to\Quant$, $\rho_{\mathrm{Ham}}:\BGdyn\to\Symp$}{rho\_pre, rho\_Ham}): Global Action and Completeness}
+
+On $M_0 = T^*\mathbb{R}^3$, we fix the canonical 1-form $\theta_0 := -\sum_{i=1}^3 p_i\,\dd q_i$, symplectic form $\omega_0 := \dd\theta_0 = \sum_{i=1}^3 \dd q_i\wedge\dd p_i$, and sign convention
+\begin{equation}\label{eq:poisson_def}
+  \iota_{X_f}\omega_0 = +\dd f, \qquad
+  \{f, g\} := \omega_0(X_f, X_g) = X_g(f) = \sum_{i=1}^3 \left(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right),
+\end{equation}
+giving $\{q_i, p_j\}=\delta_{ij}$, Hamilton's equations $\dot{f}=\{f,H\}$, and $[X_f,X_g]=-X_{\{f,g\}}$. On the trivial prequantum $U(1)$-bundle $Y_0 = M_0\times U(1)$ with connection 1-form $\alpha_0 = \hbar^{-1}\theta_0 + \dd\phi$ ($s=e^{i\phi}\in U(1)$), every observable $f\in C^\infty(M_0)$ lifts to the connection-preserving vector field
+\begin{equation}\label{eq:contact_lift_en}
+  \widehat{X}_f := X_f - \frac{1}{\hbar}\bigl(f + \theta_0(X_f)\bigr)\frac{\partial}{\partial\phi},
+\end{equation}
+which satisfies $\mathcal{L}_{\widehat{X}_f}\alpha_0 = \dd(-\hbar^{-1}f) + \hbar^{-1}\iota_{X_f}\omega_0 = 0$ and $[\widehat{X}_f,\widehat{X}_g]=-\widehat{X}_{\{f,g\}}$. Crucially, even a constant $f\equiv m$ lifts to $\widehat{X}_m = -(m/\hbar)\partial_\phi$. For a left group action $g\cdot y$, the fundamental vector field $X^\#(y):=\left.\frac{\dd}{\dd t}\right|_{t=0}\exp(tX)\cdot y$ satisfies the Lie-algebra anti-homomorphism $[X^\#,Y^\#]=-[X,Y]^\#$ (differentiating pullback $f(\exp(tX)\cdot z)$ gives $X^\# f$, while the left action $(g\cdot f)(z)=f(g^{-1}\cdot z)$ differentiates to $-X^\# f$). Under Eq.~\eqref{eq:poisson_def} ($\iota_{X_f}\omega_0=+\dd f$, $\{f,g\}=X_g(f)$, $[\widehat{X}_f,\widehat{X}_g]=-\widehat{X}_{\{f,g\}}$), setting $X^\#=\widehat{X}_{J_X}$ (so $\left.\frac{\dd}{\dd t}\right|_{t=0}f(\exp(tX)\cdot z)=\{f,J_X\}(z)$, matching $\dot{f}=\{f,H\}$) makes $[X^\#,Y^\#]=[\widehat{X}_{J_X},\widehat{X}_{J_Y}]=-\widehat{X}_{\{J_X,J_Y\}}=-[X,Y]^\#$ strictly equivalent to Souriau's equivariant momentum map condition \cite{souriau1997,desaxce2026},
+\begin{equation}\label{eq:functor_poisson}
+  \{J_X, J_Y\} = J_{[X,Y]},
+\end{equation}
+which integrates to a left action in $\Quant$ where, for $m>0$, the Bargmann center $\mathbb{R}$ acts non-trivially by phase rotations $s\mapsto e^{-im\zeta/\hbar}s$ ($\zeta\in\mathbb{R}$; since $\zeta\in(2\pi\hbar/m)\mathbb{Z}$ acts trivially, the action is non-trivial rather than faithful, and taking a simply connected center $\mathbb{R}$ avoids artificial mass-periodicity constraints). Consequently, $\rho_{\mathrm{pre}}:\mathbf{B}\mathrm{Barg}(3)\to\Quant$ does \emph{not} factor through $\mathbf{B}\mathrm{Gal}(3)$ when $m>0$, whereas forgetting to $\Symp$ via $U:\Quant\to\Symp$ sets $X_{J_M}=0$ and descends $\rho_{\mathrm{Ham}}:=U\circ\rho_{\mathrm{pre}}$ to $\bar{\rho}_{\Barg}:\mathbf{B}\mathrm{Gal}(3)\to\Symp$.
+
+Throughout Section~3, we define $\rho_{\mathrm{pre}}$ and $\rho_{\mathrm{Ham}}:=U\circ\rho_{\mathrm{pre}}$ as the \textbf{standard realization ($\chi\equiv 0$)} ($P_i=p_i,\; J_i=(\mathbf{q}\times\mathbf{p})_i$, with $H_{\mathrm{rel}}=\sqrt{\mathbf{p}^2c^2+m^2c^4},\; K_i^{\mathrm{rel}}=(H_{\mathrm{rel}}/c^2)q_i$ in relativity and $H_{\mathrm{cl}}=\mathbf{p}^2/(2m),\; K_i^{\mathrm{cl}}=mq_i,\; J_M\equiv m$ in Galilean mechanics, $m>0$); its relation to general smooth realizations ($\chi\neq 0$) is established in Section~4. Rather than inferring completeness of arbitrary linear combinations solely from basis vector fields, we obtain global completeness directly from the global $G_{\mathrm{kin}}$-action on the evolution space $V$ and space of motions $(\Mcal,\omega_{\Mcal})$ constructed in Section~3.2: pulling back via $\tau_O\circ\sigma_O^{-1}:M_0\xrightarrow{\sim}\Mcal$ gives a global smooth symplectic action $\bar{\rho}:G_{\mathrm{kin}}\to\mathrm{Symp}(M_0,\omega_0)$ whose fundamental vector fields match the ten standard generators on $M_0$ (see Section~3.2, Eq.~\eqref{eq:boost_match_en}; this infinitesimal match is verified by first-order variation at $\lambda=0$ and does not assume completeness). Because the Bargmann center satisfies $X_{J_M}=0$, the differential $p_*:\lie{g}_{\mathrm{dyn}}\to\lie{g}_{\mathrm{kin}}$ satisfies $X_{J_X^{(0)}}=X^{\bar{\rho}}_{p_*(X)}$ for every $X\in\lie{g}_{\mathrm{dyn}}$, so every $X_{J_X^{(0)}}$ is complete on $M_0$. On $Y_0=M_0\times U(1)$, since each base field $X_{J_X^{(0)}}$ is complete and the $U(1)$ fiber is compact (the vertical phase ODE integrates globally along every base trajectory), every lifted field $\widehat{X}_{J_X^{(0)}}$ is also complete for all $X\in\lie{g}_{\mathrm{dyn}}$. Integrating this complete Lie-algebra action \cite{palais1957} gives a unique global action of the universal cover $\widetilde{G}_{\mathrm{dyn}}$ on $Y_0$. For $G_{\mathrm{dyn}}=\mathrm{ISO}^+(1,3)=\mathbb{R}^{1,3}\rtimes SO^+(1,3)$ (universal cover $\widetilde{G}_{\mathrm{dyn}}=\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})$) and $G_{\mathrm{dyn}}=\mathrm{Barg}(3)$ with simply connected center $\mathbb{R}$ (topologically $\mathbb{R}\times\mathbb{R}^4\times\mathbb{R}^3\times SO(3)$, whose universal cover $\widetilde{G}_{\mathrm{dyn}}=\mathrm{Barg}_{SU(2)}(3)$ replaces $SO(3)$ by $SU(2)$), all non-rotational factors are contractible, so the \emph{entire} covering kernel---$\ker(\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})\to\mathrm{ISO}^+(1,3))\cong\mathbb{Z}_2$ or $\ker(\mathrm{Barg}_{SU(2)}(3)\to\mathrm{Barg}(3))\cong\mathbb{Z}_2$---is generated by a $2\pi$ spatial rotation. Since $J_i=(\mathbf{q}\times\mathbf{p})_i$ satisfies $J_i+\theta_0(X_{J_i})=0$, $\widehat{X}_{J_i}$ has zero vertical component; hence a $2\pi$ rotation acts as the identity on both $M_0$ and $Y_0$, and the action descends uniquely to global functors $\rho_{\mathrm{pre}}:\BGdyn\to\Quant$ and $\rho_{\mathrm{Ham}}=U\circ\rho_{\mathrm{pre}}:\BGdyn\to\Symp$. (For a general realization with smooth radial $\chi(|\mathbf{p}|)$ in Section~4, the generators are pulled back by the symplectomorphism $\eta$, which shifts $\theta_0$ by an exact form $\eta^*\theta_0-\theta_0=\dd S_\eta$ and lifts to the connection-preserving isomorphism $\widehat{\eta}(\mathbf{q},\mathbf{p},s)=(\eta(\mathbf{q},\mathbf{p}),\, e^{-iS_\eta/\hbar}s)$; completeness of the flows in $\Symp$ and $\Quant$ therefore follows by conjugation with $\eta$ and $\widehat{\eta}$, respectively.)
+
+\subsection{Evolution Space, Passive Frame Changes (\texorpdfstring{$F$}{F}), and Matching \texorpdfstring{$\rho_{\mathrm{coord}}$}{rho\_coord} with \texorpdfstring{$\rho_{\mathrm{Ham}}$}{rho\_Ham}}
+
+Following Souriau \cite{souriau1997}, we construct the six-dimensional \textbf{space of motions} $(\Mcal,\omega_{\Mcal})$ of a free spinless particle ($m>0$) from the seven-dimensional \textbf{evolution space} $V = \mathbb{R}_t\times\mathbb{R}_{\mathbf{x}}^3\times\mathbb{R}_{\mathbf{p}}^3$ equipped with the Lagrange 2-form
+\begin{equation}\label{eq:sigma_V_en}
+  \sigma_V := \dd\bigl(-\mathbf{p}\cdot\dd\mathbf{x} + H(\mathbf{p})\,\dd t\bigr) = \sum_{i=1}^3 \dd x_i\wedge\dd p_i + \dd H\wedge\dd t.
+\end{equation}
+The kernel $\ker\sigma_V$ is spanned by the worldline tangent $W = \partial_t + \nabla_{\mathbf{p}}H\cdot\nabla_{\mathbf{x}}$, whose orbits are the straight trajectories $(t,\mathbf{q}+t\nabla_{\mathbf{p}}H,\mathbf{p})$. Because $\sigma_V$ is closed, horizontal, and $W$-invariant, it descends uniquely to a symplectic 2-form $\omega_{\Mcal}$ on the quotient $\Mcal := V/\ker\sigma_V$ ($\pi:V\to\Mcal$). Moreover, $\sigma_V$ is strictly invariant under $G_{\mathrm{kin}}$: in special relativity (metric $\eta=\mathrm{diag}(+1,-1,-1,-1)$, $x^\mu=(ct,\mathbf{x})$, $p^\mu=(H/c,\mathbf{p})$, and $p_\mu=\eta_{\mu\nu}p^\nu=(H/c,-\mathbf{p})$ on the future mass shell), $\Theta_V=p_\mu\,\dd x^\mu=-\mathbf{p}\cdot\dd\mathbf{x}+H\,\dd t$ is manifestly Lorentz-invariant; in Galilean mechanics, a boost shifts $\Theta_V$ only by an exact differential $\dd(m\mathbf{u}\cdot R\mathbf{x} - \tfrac{1}{2}m|\mathbf{u}|^2 t)$, leaving $\sigma_V=\dd\Theta_V$ invariant.
+
+For each inertial frame $O\in\mathcal{O}$, let $s_O:T^*\mathbb{R}^3_O\hookrightarrow V$ be the equal-time slice $t_O=0$, which intersects every free worldline transversely at a unique event (since $|\nabla_{\mathbf{p}}H|<c$ in relativity). Setting $\tau_O:=\pi\circ s_O: F(O)=(T^*\mathbb{R}^3_O,\omega_O)\xrightarrow{\sim}(\Mcal,\omega_{\Mcal})$ yields $\tau_O^*\omega_{\Mcal}=s_O^*\sigma_V=\omega_O$. The bottom-edge functor $F:\Kcal\to\Symp$ is the \textbf{purely passive coordinate change}
+\begin{equation}\label{eq:F_def_en}
+  F(\varphi_{O'O}) := \tau_{O'}^{-1} \circ \tau_O : F(O) \longrightarrow F(O').
+\end{equation}
+
+Let $\sigma_O: F(O)\xrightarrow{\sim} M_0=(T^*\mathbb{R}^3,\omega_0)$ identify $(\mathbf{q}_O,\mathbf{p}_O)$ with standard coordinates $(\mathbf{q},\mathbf{p})$ on $M_0$ (so $\sigma_O^*\theta_0=\theta_O$ for $\theta_O=-\sum_i p_{O,i}\,\dd q_{O,i}$). Taking $\rho_{\mathrm{pre}}$ and $\rho_{\mathrm{Ham}}:=U\circ\rho_{\mathrm{pre}}$ to be the standard realization ($\chi\equiv 0$) fixed in Section~3.1, we separate two physical assumptions and verify that, specifically for a free spin-0 particle with standard physical position ($\chi\equiv 0$), the resulting \emph{coordinate action} $\rho_{\mathrm{coord}}$ coincides with $\rho_{\mathrm{Ham}}$:
+\begin{enumerate}
+  \item \textbf{Principle of relativity ($O$-independence) and matching $\rho_{\mathrm{coord}}\circ p = \rho_{\mathrm{Ham}}$:} In general, requiring the passive coordinate representation
+  \begin{equation}\label{eq:relativity_en}
+    \rho_{\mathrm{coord}}(h) := \sigma_{h\cdot O}\circ F(\varphi_{h\cdot O, O})\circ\sigma_O^{-1} : (M_0,\omega_0)\longrightarrow(M_0,\omega_0)
+  \end{equation}
+  to be independent of $O\in\mathcal{O}$ expresses the principle of relativity. In our free-particle evolution-space model, every inertial chart identifies the evolution space with the same $(V,\sigma_V)$ and transitions $O\to h\cdot O$ act via an $O$-independent map $\Phi_V(h):V\to V$, yielding the equivariance $\sigma_{h\cdot O}\circ\tau_{h\cdot O}^{-1}=\bar{\alpha}(h)\circ(\sigma_O\circ\tau_O^{-1})$ on $M_0$ (where $\bar{\alpha}(h)$ is induced via the $t=0$ slice); hence $\rho_{\mathrm{coord}}(h)=\bar{\alpha}(h)$ is explicitly independent of $O$. Under Eq.~\eqref{eq:poisson_def}, the matching passive coordinate conventions are spatial translation $\mathbf{x}'=\mathbf{x}+\mathbf{a}$, time translation $t'=t-\tau$, positive rotation $\mathbf{x}'=R\mathbf{x}$, and boost by $\mathbf{u}$ given by $\mathbf{x}'=\mathbf{x}-\mathbf{u}t,\; t'=t$ in Galilean kinematics and $x'_\parallel=\gamma(x_\parallel-ut),\; t'=\gamma(t-\mathbf{u}\cdot\mathbf{x}/c^2)$ (transverse unchanged) in special relativity. Intersecting $\mathbf{x}(t)=\mathbf{q}+t\nabla_{\mathbf{p}}H$ with $t'=0$ matches every generator of $\rho_{\mathrm{Ham}}$; for a relativistic boost, $t'=0$ gives $t=(\mathbf{u}\cdot\mathbf{q})/c^2 + O(|\mathbf{u}|^2)$ and hence the first-order shifts
+  \begin{equation}\label{eq:boost_match_en}
+    \delta q_j = \frac{\mathbf{u}\cdot\mathbf{q}}{c^2}\frac{\partial H}{\partial p_j} = \{q_j, u_i K_i\}, \qquad
+    \delta p_j = -\frac{H}{c^2}u_j = \{p_j, u_i K_i\} \qquad \left(K_i = \frac{H}{c^2}q_i\right).
+  \end{equation}
+  Since all generators match (with the Bargmann center acting trivially on $M_0$) and $G_{\mathrm{dyn}}$ is connected, the finite actions coincide: $\rho_{\mathrm{coord}}\circ p = \rho_{\mathrm{Ham}}$. Setting $g:=\widetilde{\Phi}(\varphi_{O'O})$ immediately yields the exact naturality relation without double application:
+  \begin{equation}\label{eq:naturality_passive_en}
+    \sigma_{O'}\circ F(\varphi_{O'O}) = \rho_{\mathrm{Ham}}\bigl(\widetilde{\Phi}(\varphi_{O'O})\bigr)\circ\sigma_O.
+  \end{equation}
+  \item \textbf{Physical position condition ($\chi\equiv 0$):} Requiring $\mathbf{q}_O$ in $\sigma_O$ to be the physical intersection of the worldline with $t_O=0$ is separate from relativity; it selects the standard realization $\rho_0$ ($\chi\equiv 0$) in Section~4, whereas $\chi\neq 0$ introduces momentum-dependent position shifts (and does not satisfy the intersection representation above).
+  \item \textbf{Fixed bundle identification $\widehat{\sigma}_O$ and $F_{\mathrm{pre}}:\Kcal\to\Quant$:} Because $\sigma_O^*\theta_0 = \theta_O$ under our fixed convention $\theta_O = -\sum_i p_{O,i}\,\dd q_{O,i}$ and $\theta_0 = -\sum_i p_i\,\dd q_i$, we fix $S_O\equiv 0$ and define the connection-preserving $U(1)$-equivariant isomorphism $\widehat{\sigma}_O:(Y_O,\alpha_O)\xrightarrow{\sim}(Y_0,\alpha_0)$ by $\widehat{\sigma}_O(\mathbf{q}_O,\mathbf{p}_O,s_O) := (\sigma_O(\mathbf{q}_O,\mathbf{p}_O), s_O)$. Setting
+  \begin{equation}\label{eq:F_pre_en}
+    F_{\mathrm{pre}}(\varphi_{O'O}) := \widehat{\sigma}_{O'}^{-1}\circ \rho_{\mathrm{pre}}\bigl(\widetilde{\Phi}(\varphi_{O'O})\bigr)\circ \widehat{\sigma}_O : (Y_O,\alpha_O)\longrightarrow (Y_{O'},\alpha_{O'})
+  \end{equation}
+  makes naturality $\widehat{\sigma}_{O'}\circ F_{\mathrm{pre}}(\varphi_{O'O})=\rho_{\mathrm{pre}}(\widetilde{\Phi}(\varphi_{O'O}))\circ\widehat{\sigma}_O$ immediate. Once $\theta_0=-\sum_i p_i\,\dd q_i$ and $\widehat{\sigma}_O(\mathbf{q}_O,\mathbf{p}_O,s_O)=(\sigma_O(\mathbf{q}_O,\mathbf{p}_O),s_O)$ are fixed, the only remaining choice in $F_{\mathrm{pre}}$ is the lift $\widetilde{\Phi}$ (so $F_{\mathrm{pre}}$ is uniquely fixed under this convention in relativity where $\widetilde{\Phi}=\Phi$, and depends solely on the central-gauge choice of $\widetilde{\Phi}$ in Galilean mechanics). The non-triviality of the lifting square lies in $\rho_{\mathrm{pre}}$ (for $m>0$) not factoring through $p$.
+\end{enumerate}
+
+\begin{example}[Hands-on Verification: Passive Frame Change $F$ vs.\ Hamiltonian Flow $\rho_{\mathrm{Ham}}$]
+To see Eq.~\eqref{eq:naturality_passive_en} explicitly, consider a free spin-0 particle with initial data $(\mathbf{q},\mathbf{p})$ at $t=0$ and worldline $\mathbf{x}(t)=\mathbf{q}+t\nabla_{\mathbf{p}}H$:
+\begin{itemize}
+  \item \textbf{Spatial translation} ($\mathbf{x}'=\mathbf{x}+\mathbf{a},\; t'=t$): Intersecting the worldline with $t'=0$ ($t=0$) gives $\mathbf{q}'=\mathbf{q}+\mathbf{a}$ and $\mathbf{p}'=\mathbf{p}$ under $F$. On the Hamiltonian side, integrating the flow of $G=\mathbf{a}\cdot\mathbf{P}=\mathbf{a}\cdot\mathbf{p}$ from $\lambda=0$ to $1$ gives $\dd\mathbf{q}/\dd\lambda=\{\mathbf{q},G\}=\mathbf{a}$ and $\dd\mathbf{p}/\dd\lambda=0$, yielding the same $(\mathbf{q}+\mathbf{a},\,\mathbf{p})$.
+  \item \textbf{Finite boost along $x$ in $1+1$ dimensions ($p_y=p_z=0$):} We restrict to $1+1$ dimensions so there is no transverse velocity (in $3+1$ dimensions, a non-zero transverse velocity also shifts $q_y, q_z$ across the tilted $t'=0$ slice). In Galilean mechanics ($x'=x-ut,\; t'=t$), intersecting at $t'=0$ gives $q'=q,\; p'=p-mu$; the Hamiltonian flow of $G=uK_x^{\mathrm{cl}}=muq$ from $\lambda=0$ to $1$ ($\dd q/\dd\lambda=0,\; \dd p/\dd\lambda=-mu$) reproduces this exactly for any finite $u$. In special relativity, parametrize a finite boost by rapidity $\varphi$ ($u=c\tanh\varphi$, $\gamma=\cosh\varphi$): $x'=x\cosh\varphi-ct\sinh\varphi$ and $ct'=ct\cosh\varphi-x\sinh\varphi$. At $t'=0$ we have $ct=x\tanh\varphi$, so substituting $t=(x/c)\tanh\varphi$ into $x=q+vt$ ($v=c^2 p/H$) yields $x=q/(1-(v/c)\tanh\varphi)$ and hence
+  \begin{equation}\label{eq:worked_boost_en}
+    q' = x'(t) = \frac{x}{\cosh\varphi} = \frac{q}{\cosh\varphi - (v/c)\sinh\varphi} = \frac{H}{H'}\,q,
+  \end{equation}
+  where $H'=H\cosh\varphi-cp\sinh\varphi$ and $p'=p\cosh\varphi-(H/c)\sinh\varphi$. On the Hamiltonian side, a finite boost is generated by $G=c\varphi K_x^{\mathrm{rel}}=(\varphi H/c)q$ integrated from $\lambda=0$ to $1$ (whereas $uK_x^{\mathrm{rel}}$ agrees only to first order in $u/c$). Solving the coupled linear equations
+  \begin{equation*}
+    \frac{\dd p}{\dd\lambda} = \{p,G\} = -\varphi\frac{H}{c}, \qquad
+    \frac{\dd(H/c)}{\dd\lambda} = \left\{\frac{H}{c},G\right\} = -\varphi p
+  \end{equation*}
+  from $\lambda=0$ to $1$ yields $p'=p\cosh\varphi-(H/c)\sinh\varphi$ and $H'=H\cosh\varphi-cp\sinh\varphi$. Then, because $\{K_x^{\mathrm{rel}},G\}=c\varphi\{K_x^{\mathrm{rel}},K_x^{\mathrm{rel}}\}=0$, $K_x^{\mathrm{rel}}=(H/c^2)q$ is conserved along its own flow: $H'q'=Hq$, immediately reproducing $q'=(H/H')q$. In particular, for a particle initially at rest ($v=0$, $p=0$), $H'=\gamma H$ gives $q'=q/\gamma$, reproducing Lorentz length contraction of the initial coordinate.
+\end{itemize}
+\end{example}
+
+%======================================================================
+\section{Uniqueness of the Free Spin-0 Massive Poincar\'e Realization and \texorpdfstring{$\mathbf{p}=\gamma m\mathbf{v}$}{p = gamma m v}}
+%======================================================================
+
+\begin{remark}[Why Uniqueness Pertains to $\rho$, Not to $F:\Kcal\to\Symp$]
+Because $\Kcal$ is a pair groupoid, any two functors $F, F_0:\Kcal\to\Symp$ sending every object to a manifold isomorphic to $(T^*\mathbb{R}^3,\omega)$ are automatically naturally isomorphic via $\eta_O:=F_0(\varphi_{OO_0})\circ\eta_{O_0}\circ F(\varphi_{O_0O})$ for any symplectomorphism $\eta_{O_0}:F(O_0)\xrightarrow{\sim}F_0(O_0)$---even if one encodes Newtonian and the other relativistic dynamics. Physical uniqueness therefore lives strictly at the level of the symmetry functor $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$, where naturality $\rho_0(g)\circ\eta=\eta\circ\rho(g)$ must hold for every $g\in\mathrm{ISO}^+(1,3)$.
+\end{remark}
+
+\begin{theorem}[Uniqueness for a Free Spin-0 Massive Particle with Standard Translations and Rotations]
+For a free spin-0 particle in flat spacetime, consider any smooth positive-energy Poincar\'e Hamiltonian realization $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$ on $(M_0,\omega_0)=(T^*\mathbb{R}^3,\omega_0)$ with standard translations and rotations $P_i=p_i$, $J_i=(\mathbf{q}\times\mathbf{p})_i$ (excluding interacting, spinning, or massless systems). For each fixed mass $m>0$ (an integration constant specifying the mass branch rather than a value fixed by symmetry):
+\begin{enumerate}
+  \item Any generators $(H,\mathbf{K})$ satisfying Eqs.~\eqref{eq:common_brackets} and \eqref{eq:poin_brackets} (cf.\ \cite{souriau1997,jordan2016}) take the form
+  \begin{equation}\label{eq:rel_HK_general}
+    H(\mathbf{p}) = \sqrt{\mathbf{p}^2c^2 + m^2c^4}, \qquad K_i(\mathbf{q},\mathbf{p}) = \frac{H(\mathbf{p})}{c^2}q_i + \frac{\partial \chi(|\mathbf{p}|)}{\partial p_i},
+  \end{equation}
+  for a smooth radial function $\chi(|\mathbf{p}|)$.
+  \item Defining a radial potential $\Psi(r)$ by $\Psi'(r) := (c^2/H(r))\chi'(r)$ ($r=|\mathbf{p}|$), the gradient shift
+  \begin{equation}\label{eq:canonical_elim}
+    \eta(\mathbf{q},\mathbf{p}) := \bigl(\mathbf{q} + \nabla_{\mathbf{p}}\Psi(|\mathbf{p}|),\; \mathbf{p}\bigr) = \left(\mathbf{q} + \frac{c^2}{H(\mathbf{p})}\nabla_{\mathbf{p}}\chi(|\mathbf{p}|),\; \mathbf{p}\right)
+  \end{equation}
+  is a symplectomorphism intertwining $\rho$ with the standard realization $\rho_0$ ($\chi\equiv 0$): $\rho_0(g)\circ\eta = \eta\circ\rho(g)$ for all $g\in\mathrm{ISO}^+(1,3)$. Moreover, $\eta^*\theta_0-\theta_0=\dd S_\eta$ with $S_\eta(\mathbf{p}):=\Psi(|\mathbf{p}|)-\mathbf{p}\cdot\nabla_{\mathbf{p}}\Psi(|\mathbf{p}|)$, so $\eta$ lifts to the connection-preserving bundle isomorphism $\widehat{\eta}(\mathbf{q},\mathbf{p},s):=(\eta(\mathbf{q},\mathbf{p}),\, e^{-iS_\eta(\mathbf{p})/\hbar}s)$ in $\Quant$. Thus, for each fixed mass $m>0$, $\rho$ is unique up to natural isomorphism $\eta:\rho\xRightarrow{\sim}\rho_0$.
+  \item On $\rho_0$, Hamilton's equation $\mathbf{v}=\dot{\mathbf{Q}}=\partial H/\partial\mathbf{p}=\mathbf{p}c^2/H$ uniquely implies $\mathbf{p}=\gamma m\mathbf{v}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\{P_i, H\} = \{J_i, H\} = 0$ implies $H = H(|\mathbf{p}|)$. Integrating $\{K_i, P_j\} = \partial_{q_j}K_i = (H/c^2)\delta_{ij}$ gives $K_i = (H/c^2)q_i + f_i(\mathbf{p})$. Substituting into $\{K_i, H\} = p_i$ yields $\frac{H}{c^2}\partial_{p_i}H = p_i$, so $H(\mathbf{p}) = \sqrt{\mathbf{p}^2c^2 + m^2c^4}$ ($m>0, H>0$). Evaluating $\{K_i, K_j\}$ via Eq.~\eqref{eq:poisson_def} with $\partial_{p_k}H = c^2 p_k / H$ gives
+\begin{equation}\label{eq:KK_correct}
+  \{K_i, K_j\}
+  = \frac{H}{c^4}\left(q_j\partial_{p_i}H - q_i\partial_{p_j}H\right) + \frac{H}{c^2}\left(\partial_{p_i}f_j - \partial_{p_j}f_i\right)
+  = -\frac{1}{c^2}\epsilon_{ijk}J_k + \frac{H}{c^2}\left(\partial_{p_i}f_j - \partial_{p_j}f_i\right).
+\end{equation}
+Thus $\partial_{p_i}f_j - \partial_{p_j}f_i = 0$, so $f_i = \partial_{p_i}\chi(\mathbf{p})$ by Poincar\'e's lemma, and $\{J_i, K_j\} = \epsilon_{ijk}K_k$ restricts $\chi$ to a radial function $\chi(|\mathbf{p}|)$. Because both $\chi$ and $H$ are radial, $\Psi'(r) := (c^2/H(r))\chi'(r)$ defines a radial potential $\Psi(|\mathbf{p}|)$ satisfying $\nabla_{\mathbf{p}}\Psi = (c^2/H)\nabla_{\mathbf{p}}\chi$. Hence $\eta^*\omega_0 = \omega_0 + \sum_{i,j}(\partial_{p_i}\partial_{p_j}\Psi)\,\dd p_j\wedge\dd p_i = \omega_0$ by Hessian symmetry, and $\eta^*\theta_0-\theta_0=-\sum_i p_i\,\dd(\partial_{p_i}\Psi)=\dd(\Psi-\mathbf{p}\cdot\nabla_{\mathbf{p}}\Psi)=\dd S_\eta$ gives $\widehat{\eta}^*\alpha_0=\alpha_0$. Pulling back all ten generators gives $\eta^* P_i = P_i$, $\eta^* H = H$, $\eta^* \mathbf{J} = (\mathbf{q}+\nabla_{\mathbf{p}}\Psi)\times\mathbf{p} = \mathbf{J}$, and $\eta^* K_i^{(0)} = K_i$, so $\eta$ and $\widehat{\eta}$ intertwine all Hamiltonian and prequantum flows ($\rho_0(g)\circ\eta = \eta\circ\rho(g)$), establishing completeness for general $\chi$ by conjugation. Inverting $\mathbf{v} = \mathbf{p}c^2/\sqrt{\mathbf{p}^2c^2+m^2c^4}$ on $\rho_0$ yields $\mathbf{p} = \gamma m\mathbf{v}$.
+\end{proof}
+
+%======================================================================
+\section{From Galileo to Poincar\'e: Three Layers of the \texorpdfstring{$c\to\infty$}{c -> infinity} Limit}
+%======================================================================
+
+Pedagogical clarity---and dimensional consistency between 10D and 11D groups---requires separating three distinct layers in the non-relativistic limit:
+\begin{enumerate}
+  \item \textbf{11D Lie-algebra In\"on\"u--Wigner contraction:} Because contractions \cite{inonu1953} preserve dimension, we adjoin a trivial central generator $M$ to form the 11D direct sum $\lie{poin}(3)\oplus\mathbb{R}M$ and shift $H_{\mathrm{kin}}:=H-c^2M$. Then $[K_i,P_j]=\delta_{ij}(H_{\mathrm{kin}}/c^2+M)\to\delta_{ij}M$ as $c\to\infty$, yielding the 11D Bargmann algebra $\lie{barg}(3)$.
+  \item \textbf{Compact-uniform convergence of 10D classical action maps:} On classical phase space $(M_0,\omega_0)$, the Bargmann center acts trivially, so $\rho_{\Barg}$ descends to an action $\bar{\rho}_{\Barg}:\mathbf{B}\mathrm{Gal}(3)\to\Symp$ on the 10D quotient $\mathrm{Gal}(3)=\mathrm{Barg}(3)/\mathbb{R}$. Here $H_{\mathrm{kin},c}:=H_c-mc^2$ arises by applying the fixed-mass realization $J_M\equiv m$ to the 11D basis change $H-c^2M$; because the constant term $-mc^2$ has vanishing Hamiltonian vector field ($X_{H_c-mc^2}=X_{H_c}$), it generates the same classical time-translation flow as the 10D Poincar\'e action, so the 10D comparison is understood after quotienting out the central direction. Classical flows are thus compared between two 10D groups via $\exp_c:\mathbb{R}^{10}\to\mathrm{ISO}^+(1,3)$ and $\exp_{\mathrm{Gal}}:\mathbb{R}^{10}\to\mathrm{Gal}(3)$. Near the identity these maps give local coordinates, while on any compact parameter set $B\subset\mathbb{R}^{10}$ they specify the time-1 flows of 1-parameter subgroups. For any compact initial-data set $K\subset T^*\mathbb{R}^3$ and $c\ge c_0>0$, the bounds $H_c/c^2\le m+|\mathbf{p}|/c_0$ and $|\mathbf{p}|/H_c\le 1/c_0$ with Gr\"onwall's inequality keep all trajectories inside a common compact set $K'\subset T^*\mathbb{R}^3$; uniform convergence and uniform Lipschitz bounds of the vector fields on $B\times K'$ then yield uniform convergence of the induced action maps on $B\times K$ (an analytic limit of maps on $M_0$, rather than convergence in a topology on $\Symp$):
+  \begin{equation}\label{eq:flow_conv_en}
+    \rho_{\Poin,c}(\exp_c X) \longrightarrow \bar{\rho}_{\Barg}(\exp_{\mathrm{Gal}} X) \qquad \text{uniformly on } B\times K.
+  \end{equation}
+  \item \textbf{Boundary with $\Quant$ and categorical limits ($\varprojlim$):} Eq.~\eqref{eq:flow_conv_en} establishes convergence strictly for the classical action maps on $M_0$, not on the prequantum bundle in $\Quant$; tracking the prequantum $U(1)$ fiber phase $e^{-im\zeta/\hbar}$ would require a separate 11D comparison between $\mathrm{ISO}^+(1,3)\times\mathbb{R}$ and $\mathrm{Barg}(3)$. Moreover, $c\to\infty$ is an analytic limit rather than a functor or categorical limit ($\varprojlim$), depicted by a dashed arrow in Figure~\ref{fig:contraction_en}.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(154,54)
+  \put(0,34){\colorbox{primary!8}{\framebox(56,14){\shortstack{\small $\mathbf{B}\mathrm{ISO}^+(1,3)$ (10D group; $m$)\\[-1pt]\scriptsize 11D alg.\ $\lie{poin}(3)\oplus\mathbb{R}M$ for contr.}}}}
+  \put(98,34){\colorbox{primary!8}{\framebox(52,14){\shortstack{$\Symp$ $(T^*\mathbb{R}^3, \omega_0)$\\[-1pt]\footnotesize Classical Phase Space}}}}
+  \put(2,2){\colorbox{primary!8}{\framebox(54,14){\shortstack{$\mathbf{B}\mathrm{Gal}(3)$ ($\mathrm{Barg}(3)/\mathbb{R}$)\\[-1pt]\footnotesize 10D Quotient (Center Trivial)}}}}
+  \put(58,42){\vector(1,0){38}}
+  \put(61,44){\footnotesize $\rho_{\Poin,c}$: $\mathbf{p}=\gamma m\mathbf{v}$}
+  \put(59,37){\scriptsize $H=\sqrt{\mathbf{p}^2c^2+m^2c^4}$}
+  % Dashed vertical arrow for non-functorial contraction
+  \qbezier[10](29,33)(29,26)(29,20)
+  \put(29,22){\vector(0,-1){3}}
+  \put(31,26){\footnotesize $c\to\infty$ Contraction (non-functorial)}
+  \put(31,21){\scriptsize $(H_{\mathrm{kin}}=H-mc^2)$}
+  \put(58,10){\vector(2,1){44}}
+  \put(84,14){\footnotesize $\bar{\rho}_{\Barg}$: $\mathbf{p}=m\mathbf{v}$}
+  \put(84,9){\scriptsize $H_{\mathrm{kin}}=\mathbf{p}^2/(2m)$}
+\end{picture}
+\caption{Transition between relativistic and Galilean dynamics on classical phase space $M_0$. The vertical dashed arrow denotes the non-functorial Lie-algebra In\"on\"u--Wigner contraction (11D $\lie{poin}(3)\oplus\mathbb{R}M\to\lie{barg}(3)$), while the induced 10D classical action maps converge uniformly on compact $B\times K$ as $\rho_{\Poin,c}(\exp_c X)\to\bar{\rho}_{\Barg}(\exp_{\mathrm{Gal}} X)$ (phase convergence in $\Quant$ requires a separate 11D analysis).}
+\label{fig:contraction_en}
+\end{figure}
+
+%======================================================================
+\section{Pedagogical Outlook and Quantum Perspective}
+%======================================================================
+
+Organizing mechanics around the lifting square of Figure~\ref{fig:lifting_square_en} yields three pedagogical advantages:
+\begin{enumerate}
+  \item \textbf{Eliminating ``Relativistic Mass'':} Mass $m$ appears cleanly as the central charge $J_M=m$ in a chosen Bargmann realization, or as the fixed Casimir value $H^2-c^2\mathbf{p}^2=m^2c^4$ in a Poincar\'e realization, while $\gamma$ arises purely from Hamilton's equation $\mathbf{v}=\partial H/\partial\mathbf{p}$.
+  \item \textbf{Visualizing the Galilean--Relativistic Divide:} Separating $G_{\mathrm{kin}}$ from $G_{\mathrm{dyn}}$ and working in $\Quant$ makes the cohomological contrast tangible: for massive ($m>0$) particles, non-relativistic prequantum realizations detect the central extension non-trivially, whereas special relativity collapses the top edge to the identity for spin-0 particles.
+  \item \textbf{Future Outlook Toward Quantum Representations of Massive Particles:} While full quantization of all phase-space observables is obstructed by the Groenewold--van Hove theorem, restricting to the finite-dimensional symmetry algebras $\lie{barg}(3)$ and $\lie{poin}(3)$ outlines a path from $\Quant$ toward Hilbert spaces and unitary operators ($\Hilb$). We emphasize that this is a future outlook rather than a completed quantization functor here: realizing it requires choosing a polarization/quantization scheme, verifying common dense domains and integrability conditions for unbounded self-adjoint generators, and constructing strongly continuous unitary representations satisfying
+  \begin{equation}\label{eq:quantum_comm}
+    [\hat{J}_X, \hat{J}_Y] = i\hbar \hat{J}_{[X,Y]}.
+  \end{equation}
+  Restricting specifically to physical massive ($m>0$) particle representations, $\mathrm{Gal}(3)$ acts via projective unitary representations carrying non-trivial phase factors that lift to genuine unitary representations of $\mathrm{Barg}(3)$ ($\hat{M}=m\hat{I}$), whereas $H^2(\lie{poin}(3);\mathbb{R})=0$ shows that no central extension is needed at the Lie-algebra level, connecting to Wigner's classification of massive unitary representations of the universal cover $\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})$ \cite{souriau1997,desaxce2026}.
+\end{enumerate}
+
+\section*{Acknowledgments}
+\noindent [To be completed by the author prior to submission: acknowledgments, funding statement, and conflict-of-interest disclosure.]
+
+\begin{thebibliography}{9}
+\bibitem{rizzuti2022}
+L. M. Gaio and B. F. Rizzuti, ``A Categorical View on the Principle of Relativity,'' \emph{Reports on Mathematical Physics} \textbf{92}, 291--307 (2023), doi:10.1016/S0034-4877(23)00081-2; \href{https://arxiv.org/abs/2205.15408}{arXiv:2205.15408}.
+
+\bibitem{souriau1997}
+J.-M. Souriau, \emph{Structure of Dynamical Systems: A Symplectic View of Physics}, Progress in Mathematics Vol. 149, Birkh\"auser Boston (1997).
+
+\bibitem{inonu1953}
+E. In\"on\"u and E. P. Wigner, ``On the Contraction of Groups and Their Representations,'' \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{39}(6), 510--524 (1953), doi:10.1073/pnas.39.6.510.
+
+\bibitem{palais1957}
+R. S. Palais, \emph{A Global Formulation of the Lie Theory of Transformation Groups}, Memoirs of the American Mathematical Society, No. 22, American Mathematical Society, Providence, RI (1957).
+
+\bibitem{desaxce2026}
+G. de Saxc\'e and C.-M. Marle, ``Presentation of Jean-Marie Souriau's book \emph{Structure des syst\`emes dynamiques},'' \emph{Comptes Rendus. M\'ecanique} \textbf{354}, 735--759 (2026), doi:10.5802/crmeca.368.
+
+\bibitem{jordan2016}
+T. F. Jordan, ``Bracket relations for relativity groups,'' \emph{Am. J. Phys.} \textbf{84}(11), 869--879 (2016), doi:10.1119/1.4962234; \href{https://arxiv.org/html/0810.4637v4}{arXiv:0810.4637}.
+\end{thebibliography}
+
+\end{document}

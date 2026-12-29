@@ -1,0 +1,237 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,top=13mm,bottom=13mm,left=14mm,right=14mm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,78,119}
+\definecolor{accent}{RGB}{180,83,9}
+\definecolor{softbg}{RGB}{240,245,250}
+\definecolor{boxborder}{RGB}{185,205,222}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\pagestyle{empty}
+\setlength{\parskip}{3.5pt plus 1pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\leftmargini}{1.4em}
+
+\setlength{\parsep}{0pt}
+
+\newcommand{\Cat}[1]{\mathbf{#1}}
+\newcommand{\Gal}{\Cat{Gal}}
+\newcommand{\Barg}{\Cat{Barg}}
+\newcommand{\Symp}{\Cat{Symp}}
+\newcommand{\Quant}{\Cat{Quant}}
+\newcommand{\BGkin}{\mathbf{B}G_{\mathrm{kin}}}
+\newcommand{\BGdyn}{\mathbf{B}G_{\mathrm{dyn}}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Kkin}{\mathcal{K}_{\mathrm{kin}}}
+\newcommand{\lie}[1]{\mathfrak{#1}}
+\newcommand{\dd}{\mathrm{d}}
+
+\newcommand{\sechead}[2]{%
+  \vspace{6pt}%
+  {\color{primary}\large\sffamily\bfseries #1\quad #2}\par%
+  \vspace{2pt}{\color{primary}\hrule height 0.8pt}\vspace{4pt}%
+}
+
+\newsavebox{\probboxsave}
+\newenvironment{probbox}[2]{%
+  \par\vspace{4pt}%
+  \begin{lrbox}{\probboxsave}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      \vspace{2pt}%
+      {\color{primary}\sffamily\bfseries #1}\quad {\small\textbf{#2}}\par\vspace{2pt}%
+}{%
+      \vspace{2pt}%
+    \end{minipage}%
+  \end{lrbox}%
+  \noindent\fcolorbox{boxborder}{softbg}{\usebox{\probboxsave}}\par\vspace{3pt}%
+}
+
+\begin{document}
+
+%======================================================================
+% PAGE 1 (表面)
+%======================================================================
+\noindent\colorbox{primary}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+    \color{white}\vspace{4pt}
+    {\Large\sffamily\bfseries 導入プリント：相対論的力学の関手的教授法}\\[3pt]
+    {\small 対象：理学部物理学科 学部3〜4年次（所要時間：目安30分）\hfill 自由スピン0有質量粒子（平坦時空）}
+    \vspace{4pt}
+  \end{minipage}%
+}\par\vspace{5pt}
+
+\small
+\textbf{このプリントのねらい：}
+本論文は，バラバラに学びがちな「慣性系の座標変換（運動学）」「時空対称性群」「ハミルトン力学」を，\textbf{持ち上げ四角形}という1枚の図式で結びつけ，相対論的運動量 $\mathbf{p}=\gamma m\mathbf{v}$ を「相対論的質量」や衝突思考実験なしに導くことを目指しています．
+表面では未知の専門語を既習の解析力学・特殊相対論の言葉に翻訳し，裏面では3つの短い計算で論文の核心を先に体感します．
+
+\sechead{1}{既習の言葉 $\leftrightarrow$ 論文の言葉 対応表}
+
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth} p{0.27\linewidth} X@{}}
+  \toprule
+  \textbf{\sffamily\color{primary}既習の概念（学部1〜3年）} & \textbf{\sffamily\color{primary}論文での用語・記号} & \textbf{\sffamily\color{primary}一言イメージ} \\
+  \midrule
+  正準変換 & シンプレクトモルフィズム $\phi$ & $\omega_0=\sum_i \dd q_i\wedge\dd p_i$ を保つ写像（$\phi^*\omega_0=\omega_0$） \\
+  ポアソン括弧・ハミルトン流 & $\iota_{X_f}\omega_0=\dd f$，$\{f,g\}=X_g(f)$ & 観測量 $f$ を正準変換の生成子として読む記法 \\
+  慣性座標系 $O$ どうしの変換全体 & pair groupoid $\Kcal$（対象集合 $\mathcal{O}$） & 始点・終点が合う変換だけ合成できる構造 \\
+  対称性群 $G$（ガリレイ／ポアンカレ） & 1対象圏 $\mathbf{B}G$ & 対象1つ，射が群の元 $g\in G$ である圏 \\
+  基準系を替えて表現し直す操作 & 自然同型 $\eta:\rho\xRightarrow{\sim}\rho_0$ & 対称性作用 $\rho(g)$ と両立する正準変換 \\
+  波動関数の位相（$e^{i\phi}$）の自由度 & 前量子化円束 $\Quant$ & 相空間に $U(1)$ ファイバーを足した空間 \\
+  \bottomrule
+\end{tabularx}
+\vspace{2pt}
+{\footnotesize ※ 圏論の随伴や極限の一般論は不要で，\textbf{対象・射・関手・自然同型}の4語が分かれば全体を追えます．}
+
+\sechead{2}{全体の見取り図：なぜ非相対論と相対論で図式が違うのか}
+
+\begin{center}
+\setlength{\unitlength}{0.95mm}
+\begin{picture}(156,50)
+  \put(2,34){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 時空対称性：$\BGkin$\\[-1pt]\footnotesize $\mathrm{Gal}(3)$ / $\mathrm{ISO}^+(1,3)$（10次元）}}}}
+  \put(102,34){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 力学的対称性：$\BGdyn$\\[-1pt]\footnotesize $\mathrm{Barg}(3)$（11次元） / $\mathrm{ISO}^+(1,3)$}}}}
+  \put(2,3){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 運動学：pair groupoid $\Kcal$\\[-1pt]\footnotesize 慣性座標系 $\mathcal{O}$ と変換 $\varphi_{O'O}$}}}}
+  \put(102,3){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 力学：$\Quant\xrightarrow{U}\Symp$\\[-1pt]\footnotesize 円束 $Y_0$（古典忘却で $T^*\mathbb{R}^3$）}}}}
+
+  \put(100,40.5){\vector(-1,0){44}}
+  \put(60,42.5){\footnotesize $p$（中心拡大の射影）}
+  \put(62,36.5){\scriptsize 相対論（スピン0）では $p=\mathrm{id}$}
+
+  \put(28,18){\vector(0,1){14}}
+  \put(30,24){\footnotesize $\Phi$（群の元を読む）}
+
+  \put(128,32){\vector(0,-1){14}}
+  \put(130,25.5){\footnotesize $\rho_{\mathrm{pre}}$}
+  \put(130,21.2){\scriptsize （古典側は $\rho_{\mathrm{Ham}}$）}
+
+  \put(56,9.5){\vector(1,0){44}}
+  \put(62,11.5){\footnotesize $F_{\mathrm{pre}}$（受動的変換）}
+  \put(63,5.5){\scriptsize 座標同一視で $\rho_{\mathrm{pre}}\circ\widetilde{\Phi}$ と一致}
+
+  \qbezier[24](56,17)(78,25)(100,33)
+  \put(97,31.9){\vector(3,1){4}}
+  \put(75,21.0){\footnotesize $\widetilde{\Phi}$（持ち上げ）}
+\end{picture}
+\end{center}
+\vspace{-4pt}
+
+\textbf{決定的な違いはブーストと並進の括弧関係 $\{K_i,P_j\}$ にあります：}
+\begin{equation*}
+  \text{非相対論（ガリレイ）}:\quad \{K_i, P_j\} = m\delta_{ij}
+  \qquad\text{vs.}\qquad
+  \text{特殊相対論（ポアンカレ）}:\quad \{K_i, P_j\} = \frac{H}{c^2}\delta_{ij}.
+\end{equation*}
+\begin{itemize}
+  \item \textbf{非相対論でなぜ11次元 $\mathrm{Barg}(3)$ が要るのか：}
+  ガリレイ群そのもののLie代数では $[K_i,P_j]=0$ です．ここに規格化コサイクル $\Sigma_0(K_i,P_j)=\delta_{ij}$ で中心生成子 $M$ を足した11次元代数 $\lie{barg}(3)$（$[K_i,P_j]=\delta_{ij}M$）を作り，個々の粒子の実現で $J_M\equiv m>0$ と置いて初めて質量 $m$ が現れます．
+  \item \textbf{なぜ古典相空間 $\Symp$ だけでは見えないのか：}
+  定数関数 $f\equiv m$ は微分すると $0$ なので，古典的なハミルトンベクトル場が消えてしまいます（$X_m=0$）．そこで位相の自由度 $U(1)$ を足した前量子化円束 $\Quant$ へ持ち上げると，$\widehat{X}_m = -(m/\hbar)\partial_\phi$ として\textbf{中心が非自明な位相回転 $s\mapsto e^{-im\zeta/\hbar}s$ として現れ}，$\rho_{\mathrm{pre}}$ が $p$ を経由できない「真の持ち上げ四角形」が姿を現します．
+  \item \textbf{相対論でなぜ $G_{\mathrm{dyn}}=G_{\mathrm{kin}}$ に潰れるのか：}
+  右辺にすでにエネルギー $H$ が現れ，しかも $H^2(\lie{poin}(3);\mathbb{R})=0$ より実Lie代数の非自明な中心拡大は存在しません．そのため自由スピン0粒子では上辺が恒等射（$p=\mathrm{id}$）となり，四角形が三角形に潰れます．
+\end{itemize}
+
+\sechead{3}{符号規約クイックリファレンス（本編共通）}
+
+\noindent\fcolorbox{boxborder}{softbg}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \vspace{2pt}
+    \begin{itemize}
+      \item \textbf{シンプレクティック形式と括弧}：$\theta_0 = -\sum_{i=1}^3 p_i\,\dd q_i$，$\omega_0 = \dd\theta_0 = \sum_{i=1}^3 \dd q_i\wedge\dd p_i$，$\iota_{X_f}\omega_0 = +\dd f$，
+      $\{f,g\} = \omega_0(X_f,X_g) = X_g(f) = \sum_{i=1}^3\!\left(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right)$．基本括弧は $\{q_i,p_j\}=\delta_{ij}$，時間発展は $\dot{f}=\{f,H\}$．
+      \item \textbf{左群作用と基本ベクトル場}：$X^\#(y)=\left.\frac{\dd}{\dd t}\right|_{t=0}\exp(tX)\cdot y$ とおくと $[X^\#,Y^\#]=-[X,Y]^\#$．本規約では $[X_f,X_g]=-X_{\{f,g\}}$ なので，古典相空間上では $X^\#=X_{J_X}$（前量子化円束 $Y_0$ 上では $X^\#=\widehat{X}_{J_X}$）と置くことが $\{J_X,J_Y\}=J_{[X,Y]}$ と符号を含めて厳密に整合します．
+      \item \textbf{4元ベクトルと計量}：$\eta=\mathrm{diag}(+1,-1,-1,-1)$，$x^\mu=(ct,\mathbf{x})$，$p^\mu=(H/c,\mathbf{p})$，$p_\mu=\eta_{\mu\nu}p^\nu=(H/c,-\mathbf{p})$．これにより $p_\mu\,\dd x^\mu = -\mathbf{p}\cdot\dd\mathbf{x} + H\,\dd t$ となります．
+    \end{itemize}
+    \vspace{2pt}
+  \end{minipage}%
+}
+
+\newpage
+%======================================================================
+% PAGE 2 (裏面)
+%======================================================================
+
+\sechead{4}{本編に入る前のウォームアップ演習（目安15分）}
+
+まずは「微分形式」や「圏論」を使わず，解析力学と特殊相対論の計算だけで論文の3つの山場を先取りします．
+
+\begin{probbox}{問1}{括弧関係から $\mathbf{p}=\gamma m\mathbf{v}$ を導く（EJP稿 第4節／日本語ノート 第5節の予習）}
+$M_0=T^*\mathbb{R}^3$ 上で $P_i=p_i$，$J_i=(\mathbf{q}\times\mathbf{p})_i$，$H(\mathbf{p})=\sqrt{\mathbf{p}^2c^2+m^2c^4}$（$m>0$），$K_i(\mathbf{q},\mathbf{p})=\dfrac{H(\mathbf{p})}{c^2}q_i$ とおく．
+\begin{enumerate}
+  \item[(a)] $\{K_i,P_j\}=\dfrac{H}{c^2}\delta_{ij}$ と $\{K_i,H\}=p_i$ を直接計算して確かめよ．
+  \item[(b)] ハミルトン方程式 $\mathbf{v}=\dot{\mathbf{q}}=\dfrac{\partial H}{\partial\mathbf{p}}$ を計算し，$\mathbf{p}$ について解くことで $\mathbf{p}=\gamma m\mathbf{v}$（$\gamma=(1-v^2/c^2)^{-1/2}$）を導け．
+\end{enumerate}
+\end{probbox}
+
+\begin{probbox}{問2}{世界線の交点と1+1次元ローレンツブースト（EJP稿 Example 3.1の予習）}
+$1+1$ 次元（$p_y=p_z=0$）で，系 $O$ の時刻 $t=0$ に位置 $q$・運動量 $p$（速度 $v=c^2p/H$）をもつ自由粒子の世界線を $x(t)=q+vt$ とする．
+ラピディティ $\varphi$（$u=c\tanh\varphi$，$\gamma=\cosh\varphi$）のブースト $x'=x\cosh\varphi-ct\sinh\varphi$，$ct'=ct\cosh\varphi-x\sinh\varphi$ に対し：
+\begin{enumerate}
+  \item[(a)] 新しい同時刻面 $t'=0$ と世界線の交点を求め，$q'=\dfrac{q}{\cosh\varphi-(v/c)\sinh\varphi}=\dfrac{H}{H'}\,q$ を示せ（ただし $H'=H\cosh\varphi-cp\sinh\varphi$）．
+  \item[(b)] 生成子 $G=c\varphi K_x=(\varphi H/c)q$ の流れ（$\lambda=0\to 1$）で $\{K_x,G\}=0$ が $H'q'=Hq$ を与えることを確認せよ．さらに $v=0$（静止粒子）のとき $q'$ がどうなるか述べよ．
+\end{enumerate}
+\end{probbox}
+
+\begin{probbox}{問3}{正準変換による任意関数 $\chi(p)$ の消去（一意性定理のミニ版）}
+1次元（$q,p$）で $H(p)=\sqrt{p^2c^2+m^2c^4}$ に対し，滑らかな関数 $\chi(p)$ を足した $K(q,p)=\dfrac{H(p)}{c^2}q+\chi'(p)$ を考える．
+\begin{enumerate}
+  \item[(a)] $\{K,p\}=H/c^2$ と $\{K,H\}=p$ が依然として成り立つことを確かめよ．
+  \item[(b)] $\Psi'(p):=\dfrac{c^2}{H(p)}\chi'(p)$ とおき，変換 $\eta(q,p)=\bigl(q+\Psi'(p),\,p\bigr)$ が正準変換（$\{q',p'\}=1$）であり，標準形 $K^{(0)}(q,p)=\dfrac{H(p)}{c^2}q$ を $K$ に引き戻す（$K^{(0)}\circ\eta = K$）ことを確かめよ．
+\end{enumerate}
+\end{probbox}
+
+\vspace{4pt}
+{\color{primary}\sffamily\bfseries 略解・ヒント}
+\begin{itemize}
+  \item \textbf{問1：} (a) $\{K_i,p_j\}=\partial_{q_j}K_i=\frac{H}{c^2}\delta_{ij}$．また $\partial_{p_k}H=\frac{c^2p_k}{H}$ より $\{K_i,H\}=(\partial_{q_k}K_i)(\partial_{p_k}H)=\frac{H}{c^2}\cdot\frac{c^2p_i}{H}=p_i$．
+  (b) $\mathbf{v}=\frac{\mathbf{p}c^2}{H}$ の2乗をとると $\frac{v^2}{c^2}=\frac{\mathbf{p}^2c^2}{\mathbf{p}^2c^2+m^2c^4}$ より $1-\frac{v^2}{c^2}=\frac{m^2c^4}{H^2}$，よって $H=\gamma mc^2$，代入して $\mathbf{p}=\frac{H}{c^2}\mathbf{v}=\gamma m\mathbf{v}$．
+  \item \textbf{問2：} (a) $t'=0\implies ct=x\tanh\varphi$ を $x=q+vt$ に代入すると $x\bigl(1-\frac{v}{c}\tanh\varphi\bigr)=q$．$x'=\frac{x}{\cosh\varphi}$ と合わせると $q'=\frac{q}{\cosh\varphi-(v/c)\sinh\varphi}$．さらに $v/c=cp/H$ を用いれば分母は $\frac{H\cosh\varphi-cp\sinh\varphi}{H}=\frac{H'}{H}$．
+  (b) $G$ に沿う連立方程式 $\frac{\dd p}{\dd\lambda}=-\varphi\frac{H}{c}$，$\frac{\dd(H/c)}{\dd\lambda}=-\varphi p$ の $\lambda=1$ の解が $p'=p\cosh\varphi-(H/c)\sinh\varphi$，$H'=H\cosh\varphi-cp\sinh\varphi$．$K_x=\frac{H}{c^2}q$ が保存するため $q'=\frac{H}{H'}q$ が即座に従う．$v=0$ では $H'=\gamma H$ より $q'=q/\gamma$（ローレンツ収縮）を再現する．
+  \item \textbf{問3：} (a) $\chi'(p)$ は $p$ のみの関数なので $\{p,\chi'(p)\}=\{H(p),\chi'(p)\}=0$ となり括弧関係は不変．
+  (b) $\{q+\Psi'(p),p\}=1$ より正準変換．さらに $K^{(0)}(\eta(q,p))=\frac{H}{c^2}\bigl(q+\frac{c^2}{H}\chi'(p)\bigr)=\frac{H}{c^2}q+\chi'(p)=K(q,p)$．3次元では「$\{K_i,K_j\}=-\frac{1}{c^2}\epsilon_{ijk}J_k$」から渦なし条件 $\partial_{p_i}f_j-\partial_{p_j}f_i=0$ が出て $f_i=\partial_{p_i}\chi(|\mathbf{p}|)$ と決まるのが本編の定理です．
+\end{itemize}
+
+\sechead{5}{つまずいた箇所別の最小限リファレンス}
+
+全部を通読する必要はありません．必要な道具だけをピンポイントで拾い読みすると効率的です．
+
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}p{0.28\linewidth} X@{}}
+  \toprule
+  \textbf{\sffamily\color{primary}補いたい分野} & \textbf{\sffamily\color{primary}参考になる定番テキスト（日本語・英語）} \\
+  \midrule
+  解析力学・正準変換・ポアソン括弧 & ランダウ＝リフシッツ『力学』（増訂第3版）／ ゴールドスタイン他『古典力学』（下）の正準変換・ポアソン括弧・対称性の章 \\
+  微分形式・多様体の基礎 & 松本幸夫『多様体の基礎』（東大出版会）または 中原幹夫『理論物理学のための幾何学とトポロジー』（ピアソン・エデュケーション）の微分形式・ベクトル場・引き戻しの箇所 \\
+  Lie群・Lie代数・$SU(2)\to SO(3)$ & 小林俊行・大島利雄『リー群と表現論』（岩波書店）または 松木敏彦『リー群とリー環』（共立出版）の基礎章 \\
+  本論文の直接の背景文献 & L.\ M.\ Gaio and B.\ F.\ Rizzuti, \emph{Rep.\ Math.\ Phys.}\ \textbf{92}, 291--307 (2023)；T.\ F.\ Jordan, \emph{Am.\ J.\ Phys.}\ \textbf{84}, 869--879 (2016)；J.-M.\ Souriau, \emph{Structure of Dynamical Systems} (1997) \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+\noindent\fcolorbox{boxborder}{softbg}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \vspace{2pt}
+    {\color{primary}\sffamily\bfseries おすすめの読み方：}
+    まず本プリントの問1〜問3を解き，本編は \textbf{EJP稿 Example 3.1 $\to$ 一意性定理と $\mathbf{p}=\gamma m\mathbf{v}$（EJP稿 第4節／日本語ノート 第5節） $\to$ 持ち上げ四角形と $\Quant$（第1〜3節） $\to$ $c\to\infty$ 極限（EJP稿 第5節／日本語ノート 第6節）} の順で読むと，数式の動機を見失わずに全体像をつかめます．
+    \vspace{2pt}
+  \end{minipage}%
+}
+
+\end{document}

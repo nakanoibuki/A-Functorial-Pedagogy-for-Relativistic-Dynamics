@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,78,119}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\theoremstyle{definition}
+\newtheorem{definition}{定義}[section]
+\newtheorem{example}[definition]{例}
+\newtheorem{remark}[definition]{注意}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{定理}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+
+\newcommand{\Cat}[1]{\mathbf{#1}}
+\newcommand{\Gal}{\Cat{Gal}}
+\newcommand{\Barg}{\Cat{Barg}}
+\newcommand{\Poin}{\Cat{Poin}}
+\newcommand{\Lor}{\Cat{Lor}}
+\newcommand{\Symp}{\Cat{Symp}}
+\newcommand{\Quant}{\Cat{Quant}}
+\newcommand{\Hilb}{\Cat{Hilb}}
+\newcommand{\BGkin}{\mathbf{B}G_{\mathrm{kin}}}
+\newcommand{\BGdyn}{\mathbf{B}G_{\mathrm{dyn}}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Kkin}{\mathcal{K}_{\mathrm{kin}}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\lie}[1]{\mathfrak{#1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\id}{\mathrm{id}}
+
+\title{\textbf{相対論的力学の関手的定式化に関する厳密数学ノート（持ち上げ四角形・完全版）}\\
+\large --- 運動学 $\Kcal$・時空対称性 $\BGkin$・力学的対称性 $\BGdyn$・前量子化/シンプレクティック力学の構造 ---}
+\author{研究引き継ぎ用 技術補遺資料}
+\date{2026年12月26日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本技術ノートは，\emph{European Journal of Physics} (EJP) 向けの教育的論文「相対論的力学の関手的教授法」の背後にある数学的基礎を，平坦時空上の自由スピン0有質量粒子を中心に厳密に定式化したものである．本ノートの中心命題は，\textbf{運動学（慣性座標系のpair groupoid $\Kcal$）}・\textbf{運動学的対称性（10次元時空対称性群 $\BGkin$）}・\textbf{力学的対称性（$\BGdyn$）}・\textbf{力学（前量子化円束の圏 $\Quant$ および古典忘却先 $\Symp$）}の四者が，関手 $\Phi:\Kcal\to\BGkin$，射影 $p:\BGdyn\to\BGkin$，力学的実現 $\rho_{\mathrm{pre}}:\BGdyn\to\Quant$（古典忘却 $\rho_{\mathrm{Ham}}=U\circ\rho_{\mathrm{pre}}:\BGdyn\to\Symp$），および受動的座標変更 $F:\Kcal\to\Symp$（前量子化側 $F_{\mathrm{pre}}:\Kcal\to\Quant$）からなる\textbf{持ち上げ四角形（Lifting Diagram）}として整理されることにある．非相対論では群論的に非自明な中心拡大 $\mathrm{Barg}(3)\to\mathrm{Gal}(3)$（$H^2(\lie{gal}(3);\mathbb{R})\cong\mathbb{R}$）が存在し，非零質量（$m>0$）の前量子化実現 $\rho_{\mathrm{pre}}$ では中心がファイバー位相 $e^{-im\zeta/\hbar}$ として非自明に作用するため $p$ を経由できない（真の四角形）．一方，相対論では $H^2(\lie{poin}(3);\mathbb{R})=0$ によりLie代数レベルの実数中心拡大を要さず，スピン0粒子に対し $G_{\mathrm{dyn}}=G_{\mathrm{kin}}=\mathrm{ISO}^+(1,3)$ と選ぶことで上辺が恒等射へ潰れる．さらに標準並進・回転をもつ自由スピン0有質量粒子の正エネルギー実現 $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$ は各固定質量 $m>0$ ごとに自然同型を除いて一意であり，$H=\sqrt{\mathbf{p}^2c^2+m^2c^4}$ と $\mathbf{p}=\gamma m\mathbf{v}$ を導く．非相対論極限 $c\to\infty$ では11次元Lie代数の収縮と10次元商群上の古典流（$\Symp$）の収束を分離して示す．
+\end{abstract}
+
+\tableofcontents
+\vspace{8pt}
+
+%======================================================================
+\section{全体の見取り図：持ち上げ四角形と4頂点の数理物理学的実体}
+%======================================================================
+
+相対論と非相対論の構造的な違いを見通しよく捉えるため，本ノートでは平坦時空上の自由スピン0粒子を題材として，物理理論を構成する4つの領域をそれぞれ圏として定式化し，その背後にある具体的な数理物理学・幾何学的実体と1対1に対応づける（表 \ref{tab:four_vertices}）．
+
+\begin{table}[!htbp]
+\centering
+\caption{持ち上げ四角形の4頂点における圏論的記述と数理物理学的実体の対応}
+\label{tab:four_vertices}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{頂点（物理領域）} & \textbf{圏論的定式化} & \textbf{背後にある数理物理学的実体} \\
+\midrule
+左下：運動学（Kinematics） & 慣性座標系のpair groupoid $\Kcal$（$H_0$ で割ると $\Kkin$） & $G_{\mathrm{kin}}$-torsor $\mathcal{O}$（慣性座標系全体．$\Kkin$ は速度空間 $\mathbb{R}^3$ または双曲空間 $H^3$） \\
+左上：運動学的対称性 & 単一対象亜群 $\BGkin$ & 10次元時空対称性Lie群 $G_{\mathrm{kin}}$（$\mathrm{Gal}(3)$ または $\mathrm{ISO}^+(1,3)$） \\
+右上：力学的対称性 & 単一対象亜群 $\BGdyn$ & 力学的対称性Lie群 $G_{\mathrm{dyn}}$（11次元 $\mathrm{Barg}(3)$ または10次元 $\mathrm{ISO}^+(1,3)$）と $H^2(\lie{g};\mathbb{R})$ \\
+右下：力学（Dynamics） & 前量子化圏 $\Quant$ $\xrightarrow{U}$ シンプレクティック圏 $\Symp$ & 前量子化円束 $(Y,\alpha)\to(M,\omega)$・同変運動量写像・運動空間 $(\Mcal,\omega_{\Mcal})$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[なぜ右下頂点に $\Quant$ を据えるのか：群拡大と表現の非自明性の区別]
+古典相空間上のシンプレクトモルフィズムのみからなる圏 $\Symp$ では，Bargmann群の中心生成子 $J_M\equiv m$（定数）のハミルトンベクトル場が $X_{J_M}=0$ であるため，中心方向は恒等写像として作用する．その結果，$\rho_{\mathrm{Ham}}:\mathbf{B}\mathrm{Barg}(3)\to\Symp$ は商写像 $p$ を通じて $\rho_{\mathrm{Ham}}=\bar{\rho}_{\mathrm{Barg}}\circ p$（$\bar{\rho}_{\mathrm{Barg}}:\mathbf{B}\mathrm{Gal}(3)\to\Symp$）と分解でき，古典 $\Symp$ のみでは「非相対論＝四角形，相対論＝三角形」という圏図式上の対比が現れない．
+
+そこで本ノートでは，Souriau \cite{souriau1997,desaxce2026} に従い，\textbf{前量子化円束の圏 $\Quant$}（無限小レベルでは同変運動量写像によるポアソン代数表現 $\{J_X,J_Y\}=J_{[X,Y]}$ に対応）を右下頂点に据え，忘却関手 $U:\Quant\to\Symp$ の像として古典シンプレクティック力学を位置づける．ここで群拡大そのものと表現の非自明性を明確に区別しておく：
+\begin{itemize}
+  \item 群論的には，非相対論では $H^2(\lie{gal}(3);\mathbb{R})\cong\mathbb{R}$ に対応する非自明な中心拡大 $p:\mathrm{Barg}(3)\to\mathrm{Gal}(3)$ が存在する．
+  \item 前量子化実現 $\rho_{\mathrm{pre}}:\mathbf{B}\mathrm{Barg}(3)\to\Quant$ では中心が位相回転 $e^{-im\zeta/\hbar}$（$\zeta\in\mathbb{R}$）として作用するため，\textbf{非零質量 $m\neq 0$（本ノートでは $m>0$）の前量子化実現}はこの中心拡大を非自明に検出し，$p$ を経由できない．
+  \item 一方，一般論として中心電荷が零（$J_M\equiv 0$）の前量子化実現では，当該実現における中心作用が自明となり商群 $\mathrm{Gal}(3)$ の作用へ降下する（ただしこれは $J_M\equiv 0$ 表現の性質であり，Bargmann群の中心拡大そのものが自明になるという意味ではない．なお，本ノートで扱う自由粒子モデル $H_{\mathrm{cl}}=\mathbf{p}^2/(2m)$ は $m>0$ を前提としており，質量ゼロ粒子は対象外である）．
+\end{itemize}
+\end{remark}
+
+これら4つの圏は，次の関手群によって1つの\textbf{持ち上げ四角形（Lifting Diagram）}を構成する（図 \ref{fig:lifting_square_ja}）：
+\begin{enumerate}
+  \item \textbf{左辺 $\Phi:\Kcal\to\BGkin$}：慣性座標系 $O\to O'$ の一意的な座標変換 $\varphi_{O'O}=\psi_{O'}\circ\psi_O^{-1}$ から，対応する10次元時空対称性群の元 $\varphi_{O'O}\in G_{\mathrm{kin}}$ を読み出す関手．
+  \item \textbf{上辺 $p:\BGdyn\to\BGkin$}：力学的対称性群から時空対称性群への射影（非相対論では中心拡大の商写像 $\mathrm{Barg}(3)\to\mathrm{Gal}(3)$，スピン0の相対論粒子では $G_{\mathrm{dyn}}=G_{\mathrm{kin}}=\mathrm{ISO}^+(1,3)$ として恒等写像 $\id$）．
+  \item \textbf{対角線 $\widetilde{\Phi}:\Kcal\to\BGdyn$（持ち上げ）}：$p\circ\widetilde{\Phi}=\Phi$ を満たすリフト関手．相対論では $p=\id$ より $\widetilde{\Phi}=\Phi$ が一意かつ自然に定まるが，非相対論では $\mathbf{B}\mathrm{Gal}(3)\to\mathbf{B}\mathrm{Barg}(3)$ の切断が存在しないため，各慣性系における中心方向の非正準なゲージ選択を要する（質量 $m$ はこれとは別に右辺の力学的表現で $J_M\equiv m$ として指定される）．
+  \item \textbf{右辺 $\rho_{\mathrm{pre}}:\BGdyn\to\Quant$（古典忘却 $\rho_{\mathrm{Ham}}:=U\circ\rho_{\mathrm{pre}}:\BGdyn\to\Symp$）}：Souriau \cite{souriau1997,desaxce2026} および Jordan \cite{jordan2016} に従う同変運動量写像 $\{J_X,J_Y\}=J_{[X,Y]}$ と，Palaisの定理 \cite{palais1957} による大域的作用．
+  \item \textbf{底辺 $F_{\mathrm{pre}}:\Kcal\to\Quant$（古典側 $F:\Kcal\to\Symp$）}：古典側では等時刻相空間を結ぶ受動的座標変更 $F(\varphi_{O'O})=\tau_{O'}^{-1}\circ\tau_O$ であり，前量子化側では標準自明化 $\widehat{\sigma}_O(\mathbf{q}_O,\mathbf{p}_O,s_O)=(\sigma_O(\mathbf{q}_O,\mathbf{p}_O),s_O)$ と $\rho_{\mathrm{pre}}\circ\widetilde{\Phi}$ を用いて $F_{\mathrm{pre}}(\varphi_{O'O}):=\widehat{\sigma}_{O'}^{-1}\circ\rho_{\mathrm{pre}}(\widetilde{\Phi}(\varphi_{O'O}))\circ\widehat{\sigma}_O$ と定義される（第3.2節）．
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(154,68)
+  % Top-left: BG_kin
+  \put(2,48){\colorbox{primary!8}{\framebox(54,15){\shortstack{\textbf{運動学的対称性}：$\BGkin$\\[-1pt]\footnotesize $\mathrm{Gal}(3)$ / $\mathrm{ISO}^+(1,3)$（10次元）}}}}
+  % Top-right: BG_dyn
+  \put(98,48){\colorbox{primary!8}{\framebox(54,15){\shortstack{\textbf{力学的対称性}：$\BGdyn$\\[-1pt]\footnotesize $\mathrm{Barg}(3)$（11D） / $\mathrm{ISO}^+(1,3)$}}}}
+  % Bottom-left: K
+  \put(2,4){\colorbox{primary!8}{\framebox(54,15){\shortstack{{\small\textbf{運動学（pair groupoid）}：$\Kcal$}\\[-1pt]\footnotesize 慣性座標系 $\mathcal{O}$（$G_{\mathrm{kin}}$-torsor）}}}}
+  % Bottom-right: Quant -> Symp
+  \put(98,4){\colorbox{primary!8}{\framebox(54,15){\shortstack{\textbf{力学}：$\Quant$（$\xrightarrow{U}\Symp$）\\[-1pt]\footnotesize 前量子化円束・運動空間 $\Mcal$}}}}
+
+  % Top edge: BG_dyn -> BG_kin (right to left)
+  \put(96,55){\vector(-1,0){38}}
+  \put(60,57){\footnotesize $p$（中心拡大の射影）}
+  \put(61,51){\scriptsize 相対論では $p=\id$（同型）}
+
+  % Left edge: K -> BG_kin (bottom to top)
+  \put(31,21){\vector(0,1){25}}
+  \put(0,34){\footnotesize $\Phi:\Kcal\to\BGkin$}
+  \put(0,29){\scriptsize （座標変換の読出し）}
+
+  % Right edge: BG_dyn -> Quant (top to bottom)
+  \put(125,46){\vector(0,-1){25}}
+  \put(127,34){\footnotesize $\rho_{\mathrm{pre}}:\BGdyn\to\Quant$}
+  \put(127,29){\scriptsize （忘却 $\rho_{\mathrm{Ham}}\to\Symp$）}
+
+  % Bottom edge: K -> Quant (left to right)
+  \put(58,11){\vector(1,0){38}}
+  \put(61,13){\footnotesize $F_{\mathrm{pre}}:\Kcal\to\Quant$}
+  \put(60,6){\scriptsize （$F_{\mathrm{pre}}\cong\rho_{\mathrm{pre}}\circ\widetilde{\Phi}$）}
+
+  % Diagonal dotted arrow: K -> BG_dyn (bottom-left to top-right)
+  \qbezier[26](58,20)(77,33)(96,46)
+  \put(93,44){\vector(3,2){4}}
+  \put(68,35){\footnotesize $\widetilde{\Phi}$}
+  \put(73,26){\scriptsize （持ち上げ：$p\circ\widetilde{\Phi}=\Phi$）}
+\end{picture}
+\caption{運動学（$\Kcal$）・時空対称性（$\BGkin$）・力学的対称性（$\BGdyn$）・力学（$\Quant$ および古典忘却 $\Symp$）の持ち上げ四角形．非零質量（$m>0$）の前量子化実現では中心が非自明に作用するため非相対論は真の四角形となり，スピン0の相対論粒子では $p=\id$ により上辺が潰れて三角形へ縮退する．}
+\label{fig:lifting_square_ja}
+\end{figure}
+
+%======================================================================
+\section{運動学のpair groupoid \texorpdfstring{$\Kcal$}{K}，速度商モデル \texorpdfstring{$\Kkin$}{K\_kin}，および \texorpdfstring{$G_{\mathrm{kin}}$}{G\_kin} と \texorpdfstring{$G_{\mathrm{dyn}}$}{G\_dyn} の区別}
+%======================================================================
+
+本節では，時間・位置・速度を扱う運動学と亜群の1対1の対応を明確にし，時空対称性群 $G_{\mathrm{kin}}$ と力学的対称性群 $G_{\mathrm{dyn}}$ を厳密に分離する．
+
+\begin{definition}[時空対称性群 $G_{\mathrm{kin}}$ と慣性座標系の $G_{\mathrm{kin}}$-torsor $\mathcal{O}$]
+4次元時空多様体 $E$（ガリレイ時空またはミンコフスキー時空）上の大域的座標写像（時計と定規の組）$\psi_O: E \xrightarrow{\sim} \mathbb{R}^4$ のうち，時空の計量・因果構造（あるいは同時面構造）を標準形に写すものを\textbf{慣性座標系}と呼び，その全体を $\mathcal{O}$ とする．任意の2つの慣性座標系 $O, O' \in \mathcal{O}$ に対し，座標変換
+\begin{equation}\label{eq:coord_change}
+  \varphi_{O'O} := \psi_{O'} \circ \psi_O^{-1} : \mathbb{R}^4 \longrightarrow \mathbb{R}^4
+\end{equation}
+は10次元時空対称性群 $G_{\mathrm{kin}}$（固有順時ガリレイ群 $\mathrm{Gal}(3)$ またはポアンカレ群 $\mathrm{ISO}^+(1,3)$）の元として一意である．逆に任意の $g\in G_{\mathrm{kin}}$ と $O\in\mathcal{O}$ に対し，$g\circ \psi_O$ は新たな慣性座標系 $g\cdot O \in \mathcal{O}$ を定める．したがって $\mathcal{O}$ は $G_{\mathrm{kin}}$ の自由かつ推移的な\textbf{左作用}をもつ主等質空間（左 $G_{\mathrm{kin}}$-torsor）である．
+\end{definition}
+
+\begin{remark}[$G_{\mathrm{kin}}$ と $G_{\mathrm{dyn}}$ の分離の必要性]
+非相対論的ハミルトン力学で登場する11次元Bargmann群 $\mathrm{Barg}(3)$ は $\mathrm{Gal}(3)$ の中心拡大であり，中心生成子 $M$ は時空座標 $\mathbb{R}^4$ に自明に作用する．したがって慣性座標系全体 $\mathcal{O}$ は $\mathrm{Barg}(3)$ の自由なtorsorではない．本ノートでは，時空上の運動学を記述する\textbf{運動学的対称性群 $G_{\mathrm{kin}}$}（$\mathrm{Gal}(3)$ または $\mathrm{ISO}^+(1,3)$）と，ハミルトン力学における中心拡大を含む\textbf{力学的対称性群 $G_{\mathrm{dyn}}$}（$\mathrm{Barg}(3)$ または $\mathrm{ISO}^+(1,3)$）を明確に区別し，両者を自然な群準同型（射影）
+\begin{equation}\label{eq:proj_dyn_kin}
+  p: G_{\mathrm{dyn}} \longrightarrow G_{\mathrm{kin}}
+\end{equation}
+で結ぶ．中心生成子 $M$ は時空座標変換ではなく，力学的構造に保持される情報である．
+\end{remark}
+
+\begin{definition}[慣性座標系のpair groupoid $\Kcal$ と速度商モデル $\Kkin$]
+集合 $X$ に対し，任意の2元 $x,y\in X$ の間にただ1本の射 $(y,x):x\to y$ をもち合成を $(z,y)\circ(y,x)=(z,x)$ と定める亜群を \textbf{pair groupoid} という．慣性座標系の左 $G_{\mathrm{kin}}$-torsor $\mathcal{O}$ から次の2つのpair groupoidが定まる：
+\begin{enumerate}
+  \item \textbf{慣性座標系のpair groupoid $\Kcal$}：対象集合を $\mathcal{O}$ とし，任意の $O, O'\in\mathcal{O}$ 間の射集合を単元集合 $\mathrm{Hom}_{\Kcal}(O, O') := \{\varphi_{O'O}\}$（式 \eqref{eq:coord_change} の一意的な座標変換）とするpair groupoid．対象 $O$ は時間 $t_O$・位置 $\mathbf{x}_O$・速度 $\mathbf{v}_O=\dd\mathbf{x}_O/\dd t_O$ を測る慣性系，射 $\varphi_{O'O}$ は座標変換（ガリレイ変換／ローレンツ変換），合成 $\varphi_{O''O'}\circ\varphi_{O'O}=\varphi_{O''O}$ は座標変換の連続適用と速度合成則（始点・終点が一致する組のみ合成できるため群ではなく亜群），可逆性 $\varphi_{OO'}=\varphi_{O'O}^{-1}$ は特別な静止系が存在しない相対性原理を表す．この段階では質量 $m$ や運動量 $\mathbf{p}$，エネルギー $H$ は現れない．
+  \item \textbf{速度の pair groupoid 商モデル $\Kkin$（Gaio--Rizzuti \cite{rizzuti2022} に着想を得た構成）}：Gaio--Rizzuti \cite{rizzuti2022} は慣性系を対象，ブーストを射とする圏 $\Gal, \Lor$ を構成し，$c\to\infty$ を関手 $\Lor\to\Gal$ として定式化した．これに着想を得て，並進と回転を商に落として速度情報のみを残す自前の具体的な商モデルとして，時空並進と空間回転の部分群 $H_0 := \mathbb{R}^4\rtimes SO(3) \subset G_{\mathrm{kin}}$ の $\mathcal{O}$ への左作用による軌道空間（各 $H_0$-軌道は並進・回転を除いて共通の等速運動状態にある慣性系クラスを表し，基準系 $O_0$ を固定して $\mathcal{O}\cong G_{\mathrm{kin}}$ と同一視すれば左作用 $h\cdot g=hg$ の軌道空間，すなわち右剰余類空間）
+  \[
+    \mathcal{I} := H_0\backslash\mathcal{O} \cong H_0\backslash G_{\mathrm{kin}}
+  \]
+  を対象集合とするpair groupoid．なお，群の逆元写像 $g\mapsto g^{-1}$ は左 $H_0$-作用を右 $H_0$-作用へ移すため，$H_0\backslash G_{\mathrm{kin}}$ は標準的な左剰余類空間 $G_{\mathrm{kin}}/H_0$ と微分同相であり，非相対論ではユークリッド速度空間 $\mathbb{R}^3$，相対論では4元速度の双曲空間 $SO^+(1,3)/SO(3)\cong H^3$ と同一視される．
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[左辺 $\Phi:\Kcal\to\BGkin$ の関手性と忘却射影 $\pi:\Kcal\to\Kkin$]
+\begin{enumerate}
+  \item 各対象 $O\in\mathcal{O}$ を単一対象 $\ast$ へ，各射 $\varphi_{O'O}:O\to O'$ を対応する群の元 $\varphi_{O'O}\in G_{\mathrm{kin}}$ へ送る対応 $\Phi:\Kcal\to\BGkin$ は厳密に関手である（逆に $\BGkin\to\Kcal$ の向きにはすべての群元を恒等射へ潰す自明な関手しか存在しない）．
+  \item 商写像 $\mathcal{O}\to\mathcal{I}=H_0\backslash\mathcal{O}$ は全射忘却関手 $\pi:\Kcal\to\Kkin$ を誘導する．一方，3次元空間では非共線な純粋ローレンツブーストの合成に Thomas--Wigner 回転 $R(\mathbf{u},\mathbf{v})\in SO(3)$ が生じ，かつ並進情報も欠落しているため，$\Kkin$ の情報だけから時空対称性群の元やシンプレクティック実現を\textbf{標準的・自然に（非正準な代表元の選択なしに）復元する関手は構成できない}．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+（1）$\varphi_{O''O'}\circ\varphi_{O'O}=\psi_{O''}\psi_{O'}^{-1}\psi_{O'}\psi_O^{-1}=\varphi_{O''O}$ および $\varphi_{OO}=e\in G_{\mathrm{kin}}$ より $\Phi$ は関手である．また $\mathrm{Hom}_{\Kcal}(O_0,O_0)=\{\id_{O_0}\}$ ゆえ，$\BGkin\to\Kcal$ の関手はすべて自明となる．（2）$\Kkin$ もpair groupoidであるため各同値類から代表系を非正準に選べば関手自体は作れるが，並進と回転を忘却しているため $\Kkin$ の構造のみから $G_{\mathrm{kin}}$ の元を一意・自然に復元することはできない．
+\end{proof}
+
+\begin{remark}[持ち上げ $\widetilde{\Phi}:\Kcal\to\BGdyn$ のゲージ選択と質量 $m$ の選択の区別]
+射影 $p:G_{\mathrm{dyn}}\to G_{\mathrm{kin}}$ は関手 $p:\BGdyn\to\BGkin$ を誘導する．スピン0の相対論粒子では $G_{\mathrm{dyn}}=G_{\mathrm{kin}}$（$p=\id$）ゆえ逆関手 $p^{-1}$ が存在し，$\widetilde{\Phi}:=p^{-1}\circ\Phi:\Kcal\to\BGdyn$ が一意かつ自然に定まる．これに対し非相対論では $H^2(\lie{gal}(3);\mathbb{R})\cong\mathbb{R}\neq 0$（第4節）のため，群準同型（大域的切断）$\mathbf{B}\mathrm{Gal}(3)\to\mathbf{B}\mathrm{Barg}(3)$ は\textbf{存在しない}．ただし $\Kcal$ はループを持たないpair groupoidであるため，基準慣性系 $O_0$ を固定し各 $O\in\mathcal{O}$ に対して $p(\tilde{g}_O)=\varphi_{OO_0}$ を満たす元 $\tilde{g}_O\in\mathrm{Barg}(3)$ を1つずつ選べば，$\widetilde{\Phi}(\varphi_{O'O}):=\tilde{g}_{O'}\tilde{g}_O^{-1}$ として $p\circ\widetilde{\Phi}=\Phi$ を満たす持ち上げ関手 $\widetilde{\Phi}:\Kcal\to\mathbf{B}\mathrm{Barg}(3)$ 自体は構成できる．この $\widetilde{\Phi}$ は $\mathbf{B}\mathrm{Gal}(3)$ を経由できず各慣性系における中心方向の非正準なゲージ選択に依存する．なお，この関手的持ち上げ $\widetilde{\Phi}$ 自体は群の元の選択問題であって質量パラメータ $m$ を必要とせず，質量 $m$ は第3節の力学的表現において $J_M\equiv m$ を指定することで初めて現れる．
+\end{remark}
+
+%======================================================================
+\section{対称性から力学への接続（\texorpdfstring{$\rho_{\mathrm{pre}}, \rho_{\mathrm{Ham}}$}{rho\_pre, rho\_Ham}）と運動学から力学への接続（\texorpdfstring{$F, F_{\mathrm{pre}}$}{F, F\_pre}）}
+%======================================================================
+
+\subsection{右辺：前量子化接触持ち上げ，大域作用による完備性，および標準実現 \texorpdfstring{$\rho_{\mathrm{pre}}, \rho_{\mathrm{Ham}}$}{rho\_pre, rho\_Ham}}
+
+ターゲット圏 $\Symp$ の対象を有限次元シンプレクティック多様体 $(M,\omega)$（$\dd\omega=0$ かつ非退化），射をシンプレクトモルフィズム $\phi:(M_1,\omega_1)\to(M_2,\omega_2)$（$\phi^*\omega_2=\omega_1$）とする．単一スピン0粒子の標準相空間 $M_0=T^*\mathbb{R}^3$ 上で，符号規約と標準1-形式を以下のように固定する：
+\begin{equation}\label{eq:symp_conventions}
+  \theta_0 := -\sum_{i=1}^3 p_i\,\dd q_i, \quad
+  \omega_0 := \dd\theta_0 = \sum_{i=1}^3 \dd q_i\wedge\dd p_i, \quad
+  \iota_{X_f}\omega_0 = +\dd f, \quad
+  \{f,g\} := \omega_0(X_f,X_g) = X_g(f).
+\end{equation}
+この規約では $\{f,g\} = \sum_{i=1}^3(\partial_{q_i}f\,\partial_{p_i}g - \partial_{p_i}f\,\partial_{q_i}g)$，$\{q_i,p_j\}=\delta_{ij}$，ハミルトン方程式は $\dot{f}=X_H(f)=\{f,H\}$（$\dot{q}_i=+\partial H/\partial p_i,\; \dot{p}_i=-\partial H/\partial q_i$），かつ $[X_f,X_g]=-X_{\{f,g\}}$ が成り立つ．
+
+さらに，Souriau \cite{souriau1997,desaxce2026} に従い，$(M_0,\omega_0=\dd\theta_0)$ 上の自明な主 $U(1)$-束（\textbf{前量子化円束}）$Y_0 := M_0\times U(1)$（ファイバー座標 $s=e^{i\phi}\in U(1)$）に接続1-形式
+\begin{equation}\label{eq:prequant_conn}
+  \alpha_0 := \frac{1}{\hbar}\theta_0 + \dd\phi \qquad \left(\dd\phi = \frac{\dd s}{is},\quad \dd\alpha_0 = \frac{1}{\hbar}\pi_Y^*\omega_0\right)
+\end{equation}
+を入れた対象 $(Y,\alpha)$ と，接続を保つ $U(1)$-同変微分同相写像（量子モルフィズム，$\Phi_Y^*\alpha_2=\alpha_1$）を射とする\textbf{前量子化の圏 $\Quant$} を導入する．底空間への射影は忘却関手 $U:\Quant\to\Symp$ を定める．
+
+\begin{proposition}[前量子化円束上の接触持ち上げ $\widehat{X}_f$ の明示式と括弧保存]\label{prop:contact_lift}
+$(M,\omega=\dd\theta)$ 上の自明円束 $Y=M\times U(1)$（$\alpha=\frac{1}{\hbar}\theta+\dd\phi$）において，任意の $f\in C^\infty(M)$ に対し
+\begin{equation}\label{eq:contact_lift}
+  \widehat{X}_f := X_f - \frac{1}{\hbar}\bigl(f + \theta(X_f)\bigr)\frac{\partial}{\partial\phi}
+\end{equation}
+とおくと，以下が成り立つ：
+\begin{enumerate}
+  \item $\mathcal{L}_{\widehat{X}_f}\alpha = 0$（$\widehat{X}_f$ は接続保存な $U(1)$-不変ベクトル場である）．
+  \item $[\widehat{X}_f, \widehat{X}_g] = -\widehat{X}_{\{f,g\}}$（Lie括弧がポアソン括弧を反準同型として正確に保つ）．
+  \item 定数関数 $f\equiv m$ に対し $X_m=0$ かつ $\widehat{X}_m = -\frac{m}{\hbar}\frac{\partial}{\partial\phi}$ であり，中心パラメータ $\zeta\in\mathbb{R}$ に沿う流れは位相回転 $s \mapsto e^{-im\zeta/\hbar}s$ を与える（$m\neq 0$ なら非自明，$m=0$ なら当該実現で自明）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+（1）Cartanの魔法公式により，$\iota_{\widehat{X}_f}\alpha = \frac{1}{\hbar}\theta(X_f) - \frac{1}{\hbar}(f+\theta(X_f)) = -\frac{1}{\hbar}f$ および $\iota_{\widehat{X}_f}\dd\alpha = \frac{1}{\hbar}\iota_{X_f}\omega = +\frac{1}{\hbar}\dd f$ となるから，
+\[
+  \mathcal{L}_{\widehat{X}_f}\alpha = \dd(\iota_{\widehat{X}_f}\alpha) + \iota_{\widehat{X}_f}\dd\alpha = -\frac{1}{\hbar}\dd f + \frac{1}{\hbar}\dd f = 0.
+\]
+（2）$a_f := -\frac{1}{\hbar}(f+\theta(X_f))$ とおくと，$[\widehat{X}_f,\widehat{X}_g] = [X_f,X_g] + \bigl(X_f(a_g)-X_g(a_f)\bigr)\partial_\phi$ である．規約 \eqref{eq:symp_conventions} より $X_f(g) = -\{f,g\}$，$-X_g(f) = -\{f,g\}$，および外微分の公式から
+\[
+  X_f(\theta(X_g)) - X_g(\theta(X_f)) = \dd\theta(X_f,X_g) + \theta([X_f,X_g]) = \omega(X_f,X_g) - \theta(X_{\{f,g\}}) = \{f,g\} - \theta(X_{\{f,g\}}).
+\]
+よって $X_f(g+\theta(X_g)) - X_g(f+\theta(X_f)) = -\{f,g\} - \theta(X_{\{f,g\}})$，すなわち $X_f(a_g)-X_g(a_f) = \frac{1}{\hbar}(\{f,g\}+\theta(X_{\{f,g\}})) = -a_{\{f,g\}}$ を得る．したがって $[\widehat{X}_f,\widehat{X}_g] = -X_{\{f,g\}} - a_{\{f,g\}}\partial_\phi = -\widehat{X}_{\{f,g\}}$ である．（3）は式 \eqref{eq:contact_lift} に $f\equiv m$，$X_m=0$ を代入すれば直ちに従う．
+\end{proof}
+
+ここで，左群作用 $g\cdot y$ が誘導する基本ベクトル場を $X^\#(y) := \left.\frac{\dd}{\dd t}\right|_{t=0}\exp(tX)\cdot y$ と定義すると，写像 $X\mapsto X^\#$ はLie括弧の反準同型 $[X^\#,Y^\#]=-[X,Y]^\#$ を満たす（観測量上の引き戻し $\left.\frac{\dd}{\dd t}\right|_{t=0}f(\exp(tX)\cdot z)=(X^\# f)(z)$ に対し，関数・断面への左作用 $(g\cdot f)(z)=f(g^{-1}\cdot z)$ の微分は $-X^\# f$ となる）．式 \eqref{eq:symp_conventions} の規約（$\iota_{X_f}\omega_0=+\dd f,\; \{f,g\}=X_g(f)$）では $[X_f,X_g]=-X_{\{f,g\}}$ および $[\widehat{X}_f,\widehat{X}_g]=-\widehat{X}_{\{f,g\}}$ が成り立つため，$X^\#=\widehat{X}_{J_X}$（底空間上では $X^\#=X_{J_X}$，ゆえに $\left.\frac{\dd}{\dd t}\right|_{t=0}f(\exp(tX)\cdot z)=\{f,J_X\}(z)$ となり時間発展 $\dot{f}=\{f,H\}$ と整合）と同一視すると，$[X^\#,Y^\#]=[\widehat{X}_{J_X},\widehat{X}_{J_Y}]=-\widehat{X}_{\{J_X,J_Y\}}=-[X,Y]^\#$ は同変運動量写像の無限小表現条件
+\begin{equation}\label{eq:inf_functor}
+  \{J_X, J_Y\} = J_{[X,Y]}
+\end{equation}
+と符号を含めて厳密に整合する．この条件は，$\Quant$ 上の有質量（$m>0$）実現では定数中心 $J_M\equiv m$ が\textbf{非自明に作用する接触作用}（中心パラメータ $\zeta\in\mathbb{R}$ に対し $s\mapsto e^{-im\zeta/\hbar}s$）へ持ち上がる．なお，$\zeta\in(2\pi\hbar/m)\mathbb{Z}$ は自明に作用するためこの作用は忠実ではない．また，もし中心をコンパクトな $U(1)=\mathbb{R}/(L\mathbb{Z})$ にとる場合は質量 $m$ の表現と整合させるために周期条件 $mL/(2\pi\hbar)\in\mathbb{Z}$ が要求されるが，本ノートでは単連結な中心 $\mathbb{R}$ を採用することで任意の連続質量 $m>0$ に対する $\mathrm{Barg}(3)$ 作用を統一的に扱う．
+
+以下，\textbf{本節（第3節）で扱う $\rho_{\mathrm{pre}}, \rho_{\mathrm{Ham}}$ はすべて第5節の標準実現（$\chi\equiv 0$）}，すなわち $P_i=p_i,\; J_i=(\mathbf{q}\times\mathbf{p})_i$ に加え，相対論では $H_{\mathrm{rel}}=\sqrt{\mathbf{p}^2c^2+m^2c^4},\; K_i^{\mathrm{rel}}=\frac{H_{\mathrm{rel}}}{c^2}q_i$，非相対論では $H_{\mathrm{cl}}=\mathbf{p}^2/(2m),\; K_i^{\mathrm{cl}}=mq_i,\; J_M\equiv m$（いずれも $m>0$）で与えられる実現を指すものとする．
+
+\begin{theorem}[標準実現（$\chi\equiv 0$）の大域的完備性，積分可能性，および被覆核 $\mathbb{Z}_2$ による降下]\label{thm:palais}
+連結Lie群 $G_{\mathrm{dyn}}$ として，相対論では $G_{\mathrm{dyn}}=\mathrm{ISO}^+(1,3)=\mathbb{R}^{1,3}\rtimes SO^+(1,3)$（単連結万有被覆群 $\widetilde{G}_{\mathrm{dyn}}=\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})$），非相対論では\textbf{中心方向を単連結な $\mathbb{R}$ に固定した}11次元連結群 $G_{\mathrm{dyn}}=\mathrm{Barg}(3)$（回転部分が $SO(3)$）をとり，その回転部分を $SU(2)$ に持ち上げた単連結万有被覆群を $\widetilde{G}_{\mathrm{dyn}}=\mathrm{Barg}_{SU(2)}(3)$ と定義する．この選択の下で，相対論では $\ker(\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})\to\mathrm{ISO}^+(1,3))\cong\mathbb{Z}_2$，非相対論では $\ker(\mathrm{Barg}_{SU(2)}(3)\to\mathrm{Barg}(3))\cong\mathbb{Z}_2$ であり，いずれの場合も被覆核全体 $\ker(\widetilde{G}_{\mathrm{dyn}}\to G_{\mathrm{dyn}})\cong\pi_1(G_{\mathrm{dyn}})\cong\mathbb{Z}_2$ は空間の $2\pi$ 回転のみで生成される．上記の標準実現（$\chi\equiv 0$）のLie代数準同型 $X\mapsto J_X^{(0)}\in C^\infty(T^*\mathbb{R}^3)$ に対し：
+\begin{enumerate}
+  \item \textbf{古典側：大域的 $G_{\mathrm{kin}}$-作用と $p_*$ による全 $X\in\lie{g}_{\mathrm{dyn}}$ の完備性}：一般に基底ベクトル場の完備性だけから任意の線形結合の完備性を直接読むことは避けるべきである．本モデルでは，次節（命題 \ref{prop:evolution_space}）で示す通り，10次元群 $G_{\mathrm{kin}}$ が発展空間 $V$ 上に大域的かつ滑らかに作用して $\sigma_V$ と $\ker\sigma_V$ を保つため，商空間 $(\Mcal,\omega_{\Mcal})$ 上に大域的シンプレクティック作用が誘導され，等時刻断面 $\tau_O\circ\sigma_O^{-1}:M_0\xrightarrow{\sim}\Mcal$ による引き戻しとして $M_0$ 上の大域的作用 $\bar{\rho}:G_{\mathrm{kin}}\to\mathrm{Symp}(M_0,\omega_0)$ が直接得られる．その基本ベクトル場は10個の基底上で標準生成子 $J_X^{(0)}$ のハミルトンベクトル場と一致し（命題 \ref{prop:coord_equals_ham} 参照；この一致は $\lambda=0$ での一次変化の比較で示され，完備性を仮定しない），さらにBargmann中心 $M$ は古典側で $J_M\equiv m$ より $X_{J_M}=0$ と自明に作用するため，射影微分 $p_*:\lie{g}_{\mathrm{dyn}}\to\lie{g}_{\mathrm{kin}}$ に対して\textbf{すべての $X\in\lie{g}_{\mathrm{dyn}}$ で $X_{J_X^{(0)}} = X^{\bar{\rho}}_{p_*(X)}$} が成り立つ．ゆえに $\bar{\rho}$ の大域性から，すべての $X\in\lie{g}_{\mathrm{dyn}}$ に対する $X_{J_X^{(0)}}$ の完備性が直ちに従う．
+  \item \textbf{前量子化側：ファイバーコンパクト性による持ち上げの完備性と被覆核全体の降下}：自明円束 $Y_0=M_0\times U(1)$ 上で，任意の $X\in\lie{g}_{\mathrm{dyn}}$ の接触持ち上げ $\widehat{X}_{J_X^{(0)}} = X_{J_X^{(0)}} - \frac{1}{\hbar}(J_X^{(0)}+\theta_0(X_{J_X^{(0)}}))\partial_\phi$ は完備な底空間ベクトル場 $X_{J_X^{(0)}}$ へ射影される．ファイバー $U(1)$ はコンパクトであり（大域的な底空間軌道 $\gamma(s)$ に沿う垂直方程式 $\dot{\phi}(s)=-\frac{1}{\hbar}(J_X^{(0)}+\theta_0(X_{J_X^{(0)}}))(\gamma(s))$ は全 $s\in\mathbb{R}$ で大域積分可能），したがって\textbf{すべての $X\in\lie{g}_{\mathrm{dyn}}$ に対して $\widehat{X}_{J_X^{(0)}}$ も $Y_0$ 上で完備}である．完備なLie代数作用の積分定理（Palais \cite{palais1957}）により，単連結万有被覆群 $\widetilde{G}_{\mathrm{dyn}}$ の大域的作用が一意に存在する．ここで採用した群の位相構造を確認すると，$\mathrm{ISO}^+(1,3)=\mathbb{R}^{1,3}\rtimes SO^+(1,3)$ および単連結中心 $\mathbb{R}$ をもつ $\mathrm{Barg}(3)\cong \mathbb{R}_{\mathrm{center}}\times\mathbb{R}^4\times\mathbb{R}^3\times SO(3)$ のいずれも非回転因子は可縮であるため，\textbf{被覆核 $\ker(\widetilde{G}_{\mathrm{dyn}}\to G_{\mathrm{dyn}})\cong\pi_1(G_{\mathrm{dyn}})\cong\mathbb{Z}_2$ の全体が空間の $2\pi$ 回転のみで生成される}．軌道角運動量 $J_i=(\mathbf{q}\times\mathbf{p})_i$ は $J_i+\theta_0(X_{J_i})=(\mathbf{q}\times\mathbf{p})_i-\mathbf{p}\cdot(\mathbf{e}_i\times\mathbf{q})=0$ を満たすため $\widehat{X}_{J_i}$ の垂直成分は零であり，$2\pi$ 回転は $M_0$ 上でも $Y_0$ 上でも恒等写像となる．したがって被覆核全体が自明に作用し，大域的関手 $\rho_{\mathrm{pre}}:\BGdyn\to\Quant$ およびその古典忘却 $\rho_{\mathrm{Ham}}:=U\circ\rho_{\mathrm{pre}}:\BGdyn\to\Symp$ へ一意に降下する．
+\end{enumerate}
+なお，第5節で現れる一般の滑らかな動径関数 $\chi(|\mathbf{p}|)$ をもつポアンカレ実現については，その生成子がシンプレクトモルフィズム $\eta$ による標準生成子の引き戻し $J_X = \eta^* J_X^{(0)}$ であり，さらに $\eta^*\theta_0 - \theta_0 = \dd S_\eta$（$S_\eta(\mathbf{p}) := \Psi(|\mathbf{p}|) - \mathbf{p}\cdot\nabla_{\mathbf{p}}\Psi(|\mathbf{p}|)$）によって接続保存同型 $\widehat{\eta}(\mathbf{q},\mathbf{p},s):=(\eta(\mathbf{q},\mathbf{p}),\, e^{-iS_\eta(\mathbf{p})/\hbar}s)$ へ持ち上がるため，古典側（$\Symp$）の完備性は $\eta$ との共役から，前量子化側（$\Quant$）の完備性および大域的積分可能性は $\widehat{\eta}$ との共役から直ちに従う．
+\end{theorem}
+
+\subsection{底辺：発展空間からの運動空間の構成，座標作用 \texorpdfstring{$\rho_{\mathrm{coord}}$}{rho\_coord} と \texorpdfstring{$\rho_{\mathrm{Ham}}$}{rho\_Ham} の一致，および \texorpdfstring{$F_{\mathrm{pre}}$}{F\_pre}}
+
+各慣性座標系 $O\in\mathcal{O}$ の等時刻相空間 $F(O)=(T^*\mathbb{R}^3_O,\omega_O)$ は異なる同時刻超曲面（$t_O=0$）上の初期値空間であり，相対論的ローレンツブーストは同時刻面を傾ける．本節では，Souriau \cite{souriau1997} の\textbf{発展空間（evolution space）} $V$ から\textbf{運動空間（space of motions）} $(\Mcal,\omega_{\Mcal})$ を明示的に構成し，自由スピン0粒子かつ標準位置座標（$\chi\equiv 0$）の場合に，受動的座標変換が定める座標作用 $\rho_{\mathrm{coord}}$ が標準実現のハミルトン作用 $\rho_{\mathrm{Ham}}=U\circ\rho_{\mathrm{pre}}$ と厳密に一致することを示す．
+
+\begin{proposition}[発展空間 $V$ からの運動空間 $(\Mcal,\omega_{\Mcal})$ の構成と $\tau_O^*\omega_{\Mcal}=\omega_O$]\label{prop:evolution_space}
+質量 $m>0$ の自由スピン0粒子に対し，7次元\textbf{発展空間} $V := \mathbb{R}_t \times \mathbb{R}_{\mathbf{x}}^3 \times \mathbb{R}_{\mathbf{p}}^3$ とハミルトニアン $H=H(\mathbf{p})$（非相対論 $H_{\mathrm{cl}}=\mathbf{p}^2/(2m)$，相対論 $H_{\mathrm{rel}}=\sqrt{\mathbf{p}^2c^2+m^2c^4}$）を考える．$V$ 上の作用1-形式 $\Theta_V$ とラグランジュ2-形式 $\sigma_V$ を
+\begin{align}\label{eq:lagrange_2form}
+  \Theta_V &:= -\sum_{i=1}^3 p_i\,\dd x_i + H(\mathbf{p})\,\dd t, \nonumber\\
+  \sigma_V &:= \dd\Theta_V = \sum_{i=1}^3 \dd x_i\wedge\dd p_i + \dd H\wedge\dd t = \sum_{i=1}^3 \dd x_i\wedge\dd p_i + \sum_{i=1}^3 \frac{\partial H}{\partial p_i}\,\dd p_i\wedge\dd t
+\end{align}
+と定義する．このとき以下が成り立つ：
+\begin{enumerate}
+  \item \textbf{特性葉層と商空間 $(\Mcal,\omega_{\Mcal})$}：$\sigma_V$ の核 $\ker\sigma_V$ は1次元であり，自由粒子の世界線ベクトル場
+  \begin{equation}\label{eq:worldline_W}
+    W := \frac{\partial}{\partial t} + \sum_{i=1}^3 \frac{\partial H}{\partial p_i}\frac{\partial}{\partial x_i}
+  \end{equation}
+  によって張られる．その積分曲線（軌道）は $(t, \mathbf{q}+t\nabla_{\mathbf{p}}H(\mathbf{p}), \mathbf{p})$ であるから，葉空間（商多様体）$\Mcal := V/\ker\sigma_V$（商写像 $\pi:V\to\Mcal$）は大域的に $(\mathbf{q},\mathbf{p})\in\mathbb{R}^6$ で座標づけられる．閉形式 $\sigma_V$ は $\iota_W\sigma_V=0$ かつ $\mathcal{L}_W\sigma_V=\dd(\iota_W\sigma_V)+\iota_W\dd\sigma_V=0$ を満たす（水平かつ $W$-不変）ため，$\Mcal$ 上の唯一の非退化なシンプレクティック2-形式 $\omega_{\Mcal}$（$\pi^*\omega_{\Mcal}=\sigma_V$）に降下する．
+  \item \textbf{ラグランジュ2-形式 $\sigma_V$ の時空対称性不変性}：
+  \begin{itemize}
+    \item \emph{相対論}：計量規約 $\eta = \mathrm{diag}(+1,-1,-1,-1)$，4元位置 $x^\mu=(ct,\mathbf{x})$，未来質量殻 $p_\mu p^\mu=m^2c^2,\; p^0>0$ 上の反変・共変4元運動量 $p^\mu = (H_{\mathrm{rel}}/c, \mathbf{p})$，$p_\mu = \eta_{\mu\nu}p^\nu = (H_{\mathrm{rel}}/c, -\mathbf{p})$ をとると，$\Theta_V = p_\mu\,\dd x^\mu = -\mathbf{p}\cdot\dd\mathbf{x} + H_{\mathrm{rel}}\,\dd t$ は $\mathrm{ISO}^+(1,3)$ の下で明白に不変である．ゆえに $\sigma_V = \dd\Theta_V$ も $\mathrm{ISO}^+(1,3)$-不変である．
+    \item \emph{非相対論}：ガリレイ変換 $\mathbf{x}'=R\mathbf{x}-\mathbf{u}t+\mathbf{a},\; t'=t-\tau,\; \mathbf{p}'=R\mathbf{p}-m\mathbf{u},\; H'=\mathbf{p}'^2/(2m)$ の下で直接計算すると
+    \[
+      -\mathbf{p}'\cdot\dd\mathbf{x}' + H'\,\dd t'
+      = \bigl(-\mathbf{p}\cdot\dd\mathbf{x} + H\,\dd t\bigr) + \dd\!\left(m\mathbf{u}\cdot R\mathbf{x} - \frac{1}{2}m|\mathbf{u}|^2 t\right)
+    \]
+    と完全微分 $\dd S_g$ の差しか生じない．したがって外微分をとった $\sigma_V=\dd\Theta_V$ は $\mathrm{Gal}(3)$-不変である．
+  \end{itemize}
+  \item \textbf{等時刻断面 $s_O$ の横断性と $\tau_O^*\omega_{\Mcal}=\omega_O$}：各慣性座標系 $O\in\mathcal{O}$ の等時刻断面 $t_O=0$ への包含を $s_O: T^*\mathbb{R}^3_O \hookrightarrow V$ とし，$\tau_O := \pi\circ s_O: T^*\mathbb{R}^3_O \to \Mcal$ と定める．非相対論では $t_O=t-\tau=0 \iff t=\tau$ より，相対論では世界線速度 $|\nabla_{\mathbf{p}}H_{\mathrm{rel}}|=c|\mathbf{p}|/\sqrt{\mathbf{p}^2+m^2c^2}<c$ が常に光速未満であるため未来向き時間的直線世界線と空間的超平面 $t_O=0$ が唯一の点で横断的に交わることにより，$\tau_O$ は大域的微分同相写像である．さらに $\sigma_V$ の対称性不変性から，任意の $O\in\mathcal{O}$ で
+  \begin{equation}\label{eq:tau_O_symp}
+    \tau_O^*\omega_{\Mcal} = s_O^*\pi^*\omega_{\Mcal} = s_O^*\sigma_V = \sum_{i=1}^3 \dd q_{O,i}\wedge\dd p_{O,i} = \omega_O
+  \end{equation}
+  が成り立ち，$\tau_O:(T^*\mathbb{R}^3_O,\omega_O)\xrightarrow{\sim}(\Mcal,\omega_{\Mcal})$ はシンプレクトモルフィズムとなる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+（1）$\iota_W\sigma_V = \sum_i H_{p_i}\dd p_i + \sum_i H_{p_i}(-\dd p_i) = 0$ かつ $\mathrm{rank}(\sigma_V)=6$ より $\ker\sigma_V=\mathrm{span}\{W\}$．軌道 $(t,\mathbf{q}+t\nabla_{\mathbf{p}}H,\mathbf{p})$ は $t=0$ での切片 $(\mathbf{q},\mathbf{p})$ と1対1に対応するため $\Mcal\cong\mathbb{R}^6$ は滑らかな商多様体であり，水平性・$W$-不変性より $\omega_{\Mcal}$ が一意に降下する．（2）ガリレイ変換の展開では，$-(R\mathbf{p}-m\mathbf{u})\cdot(R\dd\mathbf{x}-\mathbf{u}\dd t) + (H - \mathbf{u}\cdot R\mathbf{p} + \frac{1}{2}m|\mathbf{u}|^2)\dd t = -\mathbf{p}\cdot\dd\mathbf{x} + H\dd t + m\mathbf{u}\cdot R\dd\mathbf{x} - \frac{1}{2}m|\mathbf{u}|^2\dd t$ となり，$\mathbf{u}\cdot R\mathbf{p}\,\dd t$ 項が相殺して完全微分が残る．（3）$t_O=0$ 上では $\dd t_O=0$ であるため $s_O^*\sigma_V = \sum_i \dd q_{O,i}\wedge\dd p_{O,i}=\omega_O$ が直ちに従う．
+\end{proof}
+
+\begin{definition}[受動的座標変更関手 $F:\Kcal\to\Symp$ と座標作用 $\rho_{\mathrm{coord}}$]
+慣性座標系間の変換射 $\varphi_{O'O}:O\to O'$ に対し，\textbf{純粋な受動的座標変更関手} $F:\Kcal\to\Symp$ を
+\begin{equation}\label{eq:F_def}
+  F(\varphi_{O'O}) := \tau_{O'}^{-1} \circ \tau_O : (T^*\mathbb{R}^3_O,\omega_O) \longrightarrow (T^*\mathbb{R}^3_{O'},\omega_{O'})
+\end{equation}
+と定義する（同じ物理的世界線を系 $O$ の同時刻面 $t_O=0$ の初期値から系 $O'$ の同時刻面 $t_{O'}=0$ の初期値へ読み替える正準変換）．また，各慣性座標系 $O\in\mathcal{O}$ の等時刻座標 $(\mathbf{q}_O,\mathbf{p}_O)$ を共通のモデル相空間 $M_0=(T^*\mathbb{R}^3,\omega_0)$ の標準座標 $(\mathbf{q},\mathbf{p})$ と同一視するシンプレクトモルフィズムを $\sigma_O: F(O)\xrightarrow{\sim} M_0$ とする（標準1-形式 $\theta_O := -\sum_i p_{O,i}\,\dd q_{O,i}$ と $\theta_0 := -\sum_i p_i\,\dd q_i$ に対し $\sigma_O^*\theta_0 = \theta_O$ が厳密に成り立つ）．
+\end{definition}
+
+ここで，「座標作用の $O$ 独立性」と「物理的位置座標の条件」の論理的位置づけを明確に区別する：
+\begin{enumerate}
+  \item \textbf{座標作用 $\rho_{\mathrm{coord}}$ の $O$ 独立性（一般の相対性原理と本モデルでの導出）}：一般の理論枠組みでは，受動的座標変更の座標表示
+  \begin{equation}\label{eq:relativity_assumption}
+    \rho_{\mathrm{coord}}(h) := \sigma_{h\cdot O} \circ F(\varphi_{h\cdot O, O}) \circ \sigma_O^{-1} : (M_0,\omega_0) \longrightarrow (M_0,\omega_0)
+  \end{equation}
+  が基準慣性系 $O\in\mathcal{O}$ に依らないことが相対性原理の要請に対応する．さらに命題 \ref{prop:evolution_space} の自由粒子モデルでは，各慣性系 $O$ での発展空間座標は共通のモデル $V=\mathbb{R}\times\mathbb{R}^3\times\mathbb{R}^3$ と同一の $G_{\mathrm{kin}}$-不変形式 $\sigma_V$ に同一視され，系 $O$ から $h\cdot O$ への変換は $O$ に依らない写像 $\Phi_V(h):V\to V$ で与えられる．したがって等時刻断面 $t_O=0$ を通じて誘導される写像 $\bar{\alpha}(h):M_0\to M_0$ に対し同変性 $\sigma_{h\cdot O}\circ\tau_{h\cdot O}^{-1}=\bar{\alpha}(h)\circ(\sigma_O\circ\tau_O^{-1})$ が成り立ち，$\sigma_{h\cdot O}\circ F(\varphi_{h\cdot O,O})\circ\sigma_O^{-1}=(\sigma_{h\cdot O}\circ\tau_{h\cdot O}^{-1})\circ(\sigma_O\circ\tau_O^{-1})^{-1}=\bar{\alpha}(h)$ として $O$ 独立性が本モデルから実際に導かれる．
+  \item \textbf{物理的位置座標の条件（$\chi\equiv 0$ の選択）}：$\sigma_O$ の座標 $\mathbf{q}_O$ が自由スピン0粒子の世界線と等時刻面 $t_O=0$ の物理的交点位置そのものであるという条件は，上の相対性原理とは独立の指定であり，第5節の標準実現 $\rho_0$（$\chi\equiv 0$）を選ぶことに対応する（以下の命題 \ref{prop:coord_equals_ham} の一致は自由スピン0粒子かつ $\chi\equiv 0$ の場合に限定された結果であり，$\chi\neq 0$ の実現は位置座標に運動量依存シフトを含むため一般に式 \eqref{eq:relativity_assumption} の交点位置表示を満たさない）．
+\end{enumerate}
+
+\begin{proposition}[座標作用 $\rho_{\mathrm{coord}}$ と標準ハミルトン作用 $\rho_{\mathrm{Ham}}$ の一致，および $F_{\mathrm{pre}}$ の定義]\label{prop:coord_equals_ham}
+命題 \ref{prop:evolution_space} の自由スピン0粒子と定理 \ref{thm:palais} の標準実現（$\chi\equiv 0$）$\rho_{\mathrm{pre}}, \rho_{\mathrm{Ham}}=U\circ\rho_{\mathrm{pre}}$ に対し，式 \eqref{eq:symp_conventions} の符号規約に整合する受動的座標変換の向きを，空間並進 $\mathbf{x}'=\mathbf{x}+\mathbf{a}$，時間並進 $t'=t-\tau$，正の空間回転 $\mathbf{x}'=R\mathbf{x},\; \mathbf{p}'=R\mathbf{p}$（$R=\exp(\boldsymbol{\theta}\times)$），および速度 $\mathbf{u}$ のブースト（非相対論：$\mathbf{x}'=\mathbf{x}-\mathbf{u}t,\; t'=t,\; \mathbf{p}'=\mathbf{p}-m\mathbf{u}$；相対論：$x'_\parallel=\gamma(x_\parallel-ut),\; t'=\gamma(t-\mathbf{u}\cdot\mathbf{x}/c^2),\; p'_\parallel=\gamma(p_\parallel-uH/c^2)$，直交成分不変）にとる．このとき以下が成り立つ：
+\begin{enumerate}
+  \item \textbf{古典レベルの一致}：すべての $g\in G_{\mathrm{dyn}}$ に対して
+  \begin{equation}\label{eq:coord_eq_ham}
+    \rho_{\mathrm{coord}}(p(g)) = \rho_{\mathrm{Ham}}(g) := U\bigl(\rho_{\mathrm{pre}}(g)\bigr) : (M_0,\omega_0) \longrightarrow (M_0,\omega_0)
+  \end{equation}
+  が成り立つ（Bargmann中心は古典的には恒等作用 $\id_{M_0}$ であり，相対論では $p=\id$ より $\rho_{\mathrm{coord}}=\rho_{\mathrm{Ham}}$）．さらに任意の射 $\varphi_{O'O}:O\to O'$ と持ち上げ $\widetilde{\Phi}:\Kcal\to\BGdyn$ に対し，二重適用なしに厳密な自然性条件
+  \begin{equation}\label{eq:square_compat}
+    \sigma_{O'} \circ F(\varphi_{O'O}) = \rho_{\mathrm{Ham}}\bigl(\widetilde{\Phi}(\varphi_{O'O})\bigr) \circ \sigma_O
+  \end{equation}
+  が成立する（自然同型 $\sigma:F\xRightarrow{\sim}\rho_{\mathrm{Ham}}\circ\widetilde{\Phi}$）．
+  \item \textbf{標準自明化 $\widehat{\sigma}_O$ の固定と前量子化関手 $F_{\mathrm{pre}}:\Kcal\to\Quant$}：各慣性系の自明円束 $Y_O := T^*\mathbb{R}^3_O \times U(1)$（接続 $\alpha_O=\frac{1}{\hbar}\theta_O+\dd\phi_O$，$\theta_O=-\sum_i p_{O,i}\,\dd q_{O,i}$）とモデル円束 $(Y_0,\alpha_0)$（$\theta_0=-\sum_i p_i\,\dd q_i$）の間には $\sigma_O^*\theta_0=\theta_O$ が厳密に成り立つ．そこで $S_O\equiv 0$ として，接続保存な $U(1)$-同変同型 $\widehat{\sigma}_O:(Y_O,\alpha_O)\xrightarrow{\sim}(Y_0,\alpha_0)$ を
+  \begin{equation}\label{eq:sigma_hat_fix}
+    \widehat{\sigma}_O(\mathbf{q}_O,\mathbf{p}_O,s_O) := \bigl(\sigma_O(\mathbf{q}_O,\mathbf{p}_O),\, s_O\bigr)
+  \end{equation}
+  と固定し，持ち上げ $\widetilde{\Phi}$ を用いて
+  \begin{equation}\label{eq:F_pre_def}
+    F_{\mathrm{pre}}(\varphi_{O'O}) := \widehat{\sigma}_{O'}^{-1} \circ \rho_{\mathrm{pre}}\bigl(\widetilde{\Phi}(\varphi_{O'O})\bigr) \circ \widehat{\sigma}_O : (Y_O,\alpha_O) \longrightarrow (Y_{O'},\alpha_{O'})
+  \end{equation}
+  と定義する．自然性 $\widehat{\sigma}_{O'}\circ F_{\mathrm{pre}}(\varphi_{O'O}) = \rho_{\mathrm{pre}}(\widetilde{\Phi}(\varphi_{O'O}))\circ\widehat{\sigma}_O$ は定義から直ちに従う．規約 $\theta_0=-\sum_i p_i\,\dd q_i$ および式 \eqref{eq:sigma_hat_fix} を固定したもとでは，$F_{\mathrm{pre}}$ の任意性は持ち上げ $\widetilde{\Phi}$ の選択のみに限定される（非相対論では中心ゲージ選択 $\tilde{g}_O\mapsto\tilde{g}_O\exp(\zeta_O M)$ による定数位相 $e^{-im\zeta_O/\hbar}$ のみに依存し，相対論では $\widetilde{\Phi}=\Phi$ ゆえこの規約のもとで $F_{\mathrm{pre}}$ も一意に定まる）．持ち上げ四角形の非自明さは $F_{\mathrm{pre}}$ の側ではなく，有質量（$m>0$）の前量子化実現 $\rho_{\mathrm{pre}}:\mathbf{B}\mathrm{Barg}(3)\to\Quant$ が $p$ を経由できないこと（$\rho_{\mathrm{pre}}\neq\rho'\circ p$）にある．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+（1）同一のモデル相空間 $M_0$ 上で，自由粒子の世界線 $\mathbf{x}(t)=\mathbf{q}+t\nabla_{\mathbf{p}}H(\mathbf{p})$ と変換後の等時刻面 $t'=0$ との交点 $(\mathbf{q}',\mathbf{p}')$ を求め，各1パラメータ部分群に対する一次変化 $\delta(\mathbf{q},\mathbf{p})$ を標準実現（$\chi\equiv 0$）のハミルトン生成子の括弧 $\delta f = \{f, \epsilon J_X^{(0)}\}$ と照合する：
+\begin{itemize}
+  \item \emph{空間並進}（$\mathbf{x}'=\mathbf{x}+\mathbf{a},\; t'=t,\; \mathbf{p}'=\mathbf{p}$）：$t'=0\iff t=0$ より $\delta\mathbf{q}=\mathbf{a},\; \delta\mathbf{p}=\mathbf{0}$．これは $P_i=p_i$ による $\{f,a_i P_i\}$ と一致する．
+  \item \emph{時間並進}（$\mathbf{x}'=\mathbf{x},\; t'=t-\tau,\; \mathbf{p}'=\mathbf{p}$）：$t'=0\iff t=\tau$ より $\mathbf{q}'=\mathbf{x}(\tau)=\mathbf{q}+\tau\nabla_{\mathbf{p}}H$，よって $\delta\mathbf{q}=\tau\nabla_{\mathbf{p}}H,\; \delta\mathbf{p}=\mathbf{0}$．これは $\{f,\tau H\}$ と一致する．
+  \item \emph{空間回転}（$\mathbf{x}'=\exp(\boldsymbol{\theta}\times)\mathbf{x},\; t'=t,\; \mathbf{p}'=\exp(\boldsymbol{\theta}\times)\mathbf{p}$）：$t'=0\iff t=0$ より $\delta\mathbf{q}=\boldsymbol{\theta}\times\mathbf{q},\; \delta\mathbf{p}=\boldsymbol{\theta}\times\mathbf{p}$．規約 \eqref{eq:symp_conventions} と $J_k=\epsilon_{klm}q_lp_m$ から $\{q_j,\theta_k J_k\}=\epsilon_{klj}\theta_k q_l=(\boldsymbol{\theta}\times\mathbf{q})_j$ および $\{p_j,\theta_k J_k\}=(\boldsymbol{\theta}\times\mathbf{p})_j$ となり一致する．
+  \item \emph{非相対論ブースト}（$\mathbf{x}'=\mathbf{x}-\mathbf{u}t,\; t'=t,\; \mathbf{p}'=\mathbf{p}-m\mathbf{u}$）：$t'=0\iff t=0$ より $\delta\mathbf{q}=\mathbf{0},\; \delta\mathbf{p}=-m\mathbf{u}$．これは $K_i^{\mathrm{cl}}=mq_i$ による $\{f,u_i K_i^{\mathrm{cl}}\}$ と一致する．
+  \item \emph{相対論ブースト}（$x'_\parallel=\gamma(x_\parallel-ut),\; t'=\gamma(t-\mathbf{u}\cdot\mathbf{x}/c^2),\; p'_\parallel=\gamma(p_\parallel-uH/c^2)$，直交成分不変）：交点条件 $t'=0$ より $t=(\mathbf{u}\cdot\mathbf{q})/c^2 + O(|\mathbf{u}|^2)$ であるから，
+  \[
+    q'_j = q_j + t\,\frac{\partial H}{\partial p_j} - u_j t + O(|\mathbf{u}|^2)
+    = q_j + \frac{\mathbf{u}\cdot\mathbf{q}}{c^2}\frac{\partial H}{\partial p_j} + O(|\mathbf{u}|^2),
+    \qquad
+    p'_j = p_j - \frac{H}{c^2}u_j + O(|\mathbf{u}|^2).
+  \]
+  すなわち一次変化は $\delta q_j = (\mathbf{u}\cdot\mathbf{q})H_{p_j}/c^2$，$\delta p_j = -Hu_j/c^2$ であり，$K_i^{\mathrm{rel}}=Hq_i/c^2$ による
+  \[
+    \{q_j, u_i K_i^{\mathrm{rel}}\} = \frac{\partial}{\partial p_j}\!\left(\frac{H}{c^2}\mathbf{u}\cdot\mathbf{q}\right) = \frac{\mathbf{u}\cdot\mathbf{q}}{c^2}\frac{\partial H}{\partial p_j}, \qquad
+    \{p_j, u_i K_i^{\mathrm{rel}}\} = -\frac{\partial}{\partial q_j}\!\left(\frac{H}{c^2}\mathbf{u}\cdot\mathbf{q}\right) = -\frac{H}{c^2}u_j
+  \]
+  と完全に一致する．
+\end{itemize}
+さらにBargmann中心 $M$ は $\rho_{\mathrm{coord}}\circ p$ でも $\rho_{\mathrm{Ham}}$（$X_{J_M}=0$）でも恒等写像として作用する．連結Lie群 $G_{\mathrm{dyn}}$ の両大域的作用がすべての生成子で同じ基本ベクトル場を与えるため，指数写像の積によって有限作用も完全に一致し，式 \eqref{eq:coord_eq_ham} を得る．式 \eqref{eq:relativity_assumption} で $h=p(\widetilde{\Phi}(\varphi_{O'O}))=\varphi_{O'O}$ とおいて右から $\sigma_O$ を合成すれば式 \eqref{eq:square_compat} が従う（なお $\tau_O$ 自体を成分にとると $\tau_{O'}\circ F(\varphi_{O'O})=\tau_O$ となり，運動空間 $\Mcal$ 上の定値関手 $\Delta_{\Mcal}$ への自然同型 $\tau:F\xRightarrow{\sim}\Delta_{\Mcal}$ を与える）．（2）$\sigma_O^*\theta_0=\theta_O$ より $\widehat{\sigma}_O^*\alpha_0 = \frac{1}{\hbar}\sigma_O^*\theta_0 + \dd\phi_O = \alpha_O$ であり，$\widehat{\sigma}_O$ は $\Quant$ の同型射である．式 \eqref{eq:F_pre_def} の関手性と自然性は定義から直ちに従う．
+\end{proof}
+
+%======================================================================
+\section{11次元Bargmann代数と10次元ポアンカレ代数のコホモロジー的対比}
+%======================================================================
+
+両理論の共通の回転・並進交換関係は $[J_i,J_j]=\epsilon_{ijk}J_k,\; [J_i,P_j]=\epsilon_{ijk}P_k,\; [J_i,K_j]=\epsilon_{ijk}K_k,\; [P_i,P_j]=[P_i,H]=[J_i,H]=0$ である．決定的な差異はブースト交換関係と2次Lie代数コホモロジー $H^2(\lie{g}_{\mathrm{kin}};\mathbb{R})$ に現れる．
+
+\begin{lemma}[$H^2(\lie{gal}(3);\mathbb{R})\cong\mathbb{R}$ と11次元Bargmann代数 $\lie{barg}(3)$]
+\begin{sloppypar}
+10次元ガリレイ代数 $\lie{gal}(3)=\lie{so}(3)\ltimes\lie{a}_{\mathrm{gal}}$（$\lie{a}_{\mathrm{gal}}=\mathrm{span}\{H,P_i,K_i\}$ は $[K_i,H]=P_i$ をもつ7次元可解イデアル）では $[K_i,P_j]=0,\; [K_i,K_j]=0$ である．半直積構造に対するHochschild--Serreスペクトル列（あるいは2-コサイクル $\Sigma\in Z^2(\lie{gal}(3);\mathbb{R})$ の分解）を用いると，$\lie{so}(3)$ の半単純性（Whiteheadの第1・第2補題）により $\Sigma$ は $\lie{so}(3)$-不変な $\lie{a}_{\mathrm{gal}}$ 上の2-コサイクルに同値となる．Schurの補題から $\lie{so}(3)$-不変な反対称双線形形式は規格化コサイクル $\Sigma_0(K_i,P_j)=\delta_{ij}$ の実数倍がなす1次元空間のみであり（$[K_i,H]=P_i$ とヤコビ恒等式から $\Sigma_0(K_i,K_j)=\Sigma_0(P_i,P_j)=0$），しかも $[K_i,P_j]=0$ ゆえ任意の1-コチェイン $\alpha\in\lie{gal}(3)^*$ によるコバウンダリ $\alpha([K_i,P_j])=0$ では消去できない．ゆえに $H^2(\lie{gal}(3);\mathbb{R})=\mathbb{R}[\Sigma_0]\cong\mathbb{R}$ である．
+\end{sloppypar}
+
+したがって同変な運動量写像（および $\Quant$ 上の有質量大域的作用）を得るには，時空対称性代数 $\lie{gal}(3)$ から，中心生成子 $M$（$[M,\cdot]=0$）を加えた\textbf{11次元力学的対称性代数（Bargmann代数）}
+\begin{equation}
+  \lie{barg}(3) := \lie{gal}(3) \oplus_{\Sigma_0} \mathbb{R}M, \qquad [K_i, P_j] = \delta_{ij} M
+\end{equation}
+へ持ち上げる必要がある（この段階ではまだ物理的質量 $m$ は現れない）．個々の粒子の固定質量実現において初めて中心生成子に $J_M\equiv m > 0$ を指定すると，生成関数のポアソン括弧が
+\begin{equation}\label{eq:barg_poisson}
+  \{K_i, K_j\} = 0, \qquad \{K_i, P_j\} = m\delta_{ij}, \qquad \{K_i, H\} = P_i
+\end{equation}
+となる．
+\end{lemma}
+
+\begin{theorem}[$H^2(\lie{poin}(3);\mathbb{R})=0$：10次元ポアンカレ代数の剛性と群被覆との区別]
+10次元ポアンカレ代数 $\lie{poin}(3)=\lie{so}(1,3)\ltimes\mathbb{R}^{1,3}$ のブースト交換関係は
+\begin{equation}\label{eq:poin_alg}
+  [K_i, K_j] = -\frac{1}{c^2}\epsilon_{ijk}J_k, \qquad [K_i, P_j] = \frac{H}{c^2}\delta_{ij}, \qquad [K_i, H] = P_i
+\end{equation}
+である．半直積 $\lie{so}(1,3)\ltimes\mathbb{R}^{1,3}$ に対するHochschild--Serreスペクトル列において，$\lie{so}(1,3)$ の半単純性により $H^2(\lie{so}(1,3);\mathbb{R})=0$ および $H^1(\lie{so}(1,3);(\mathbb{R}^{1,3})^*)=0$ が成り立ち，さらに $\lie{so}(1,3)$-不変な反対称2次形式 $\Lambda^2((\mathbb{R}^{1,3})^*)^{\lie{so}(1,3)}=0$ である．よって $H^2(\lie{poin}(3);\mathbb{R})=0$ が従う \cite{souriau1997,desaxce2026}．
+
+この事実は，任意の定数2-コサイクル $\Sigma$ が $\Sigma(X,Y)=\alpha([X,Y])$（$\alpha\in\lie{poin}(3)^*$）と書け，運動量写像の定数シフト（規格化）
+\begin{equation}\label{eq:cocycle_shift}
+  \widetilde{J}_X := J_X + \alpha(X)
+\end{equation}
+によって $\{\widetilde{J}_X,\widetilde{J}_Y\}=\{J_X,J_Y\}=J_{[X,Y]}+\alpha([X,Y])=\widetilde{J}_{[X,Y]}$ として完全に消去できることを意味する．
+\end{theorem}
+
+\begin{remark}[Lie代数中心拡大と群の位相的被覆の区別]
+$H^2(\lie{poin}(3);\mathbb{R})=0$ が示すのは\textbf{Lie代数レベルの実数係数中心拡大が存在しない}ことであり，群の大域的・位相的な被覆拡大が存在しないという意味ではない．実際，$\mathrm{ISO}^+(1,3)$ には離散核 $\mathbb{Z}_2$ をもつ普遍被覆群 $\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})\to\mathrm{ISO}^+(1,3)$ が存在し，半整数スピンをもつ粒子の量子表現ではこれが不可欠となる．本ノートが扱うスピン0粒子では $2\pi$ 回転が自明に作用するため（定理 \ref{thm:palais}），Lie代数中心拡大を要さないことと合わせて $G_{\mathrm{dyn}}=G_{\mathrm{kin}}=\mathrm{ISO}^+(1,3)$ と選ぶことができる．
+\end{remark}
+
+%======================================================================
+\section{自由スピン0有質量粒子のポアンカレ実現 \texorpdfstring{$\rho$}{rho} の一意性}
+%======================================================================
+
+本節では，平坦時空上の\textbf{自由スピン0有質量粒子}に対し，相空間 $T^*\mathbb{R}^3$ 上で標準並進・回転をもつ正エネルギーのポアンカレハミルトン実現 $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$ が各固定質量 $m>0$ ごとに自然同型を除いて一意に決まり，$\mathbf{p}=\gamma m\mathbf{v}$ を導くことを証明する（相互作用系，スピンをもつ粒子，および質量ゼロ粒子は対象外である）．
+
+\begin{remark}[なぜ一意性の対象は $F:\Kcal\to\Symp$ ではなく $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$ なのか]
+pair groupoid $\Kcal$ は任意の2対象間に唯一の射しかもたないため，すべての対象を $(T^*\mathbb{R}^3,\omega)$ に同型な多様体へ送る任意の2つの関手 $F, F_0:\Kcal\to\Symp$ の間には，基準対象 $O_0$ と任意のシンプレクトモルフィズム $\eta_{O_0}:F(O_0)\xrightarrow{\sim} F_0(O_0)$ を固定して
+\[
+  \eta_O := F_0(\varphi_{OO_0}) \circ \eta_{O_0} \circ F(\varphi_{O_0O})
+\]
+とおくだけで必ず自然同型が存在してしまう（ニュートン力学の関手と相対論力学の関手ですら $\Kcal\to\Symp$ の関手としては自然同型となる）．したがって，\textbf{物理的な内容をもつ一意性は，自己射として群 $G$ 全体を保持する対称性関手 $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$ の自然同型 $\eta:\rho\xRightarrow{\sim}\rho_0$（すなわちすべての $g\in\mathrm{ISO}^+(1,3)$ に対する絡め関係 $\rho_0(g)\circ\eta=\eta\circ\rho(g)$）のレベルで初めて成立する}．
+\end{remark}
+
+\begin{theorem}[標準並進・回転をもつ自由スピン0有質量粒子のポアンカレ実現の一意性]\label{thm:uniqueness}
+平坦時空上の自由スピン0粒子に対し，相空間 $(M_0,\omega_0)=(T^*\mathbb{R}^3,\omega_0)$ 上で標準並進・回転 $P_i=p_i,\; J_i=(\mathbf{q}\times\mathbf{p})_i$ をもつ滑らかな正エネルギーのポアンカレハミルトン実現 $\rho:\mathbf{B}\mathrm{ISO}^+(1,3)\to\Symp$ を考える．\textbf{各固定質量 $m>0$ ごとに}（ここで $m$ は対称性から一意に決まる値ではなく，積分定数 $m^2c^4$ として指定される質量分岐パラメータである）：
+\begin{enumerate}
+  \item \textbf{生成子の決定}：任意の滑らかな動径関数 $\chi(|\mathbf{p}|)$ を用いて
+  \begin{equation}\label{eq:rel_HK}
+    H(\mathbf{p}) = \sqrt{\mathbf{p}^2c^2 + m^2c^4}, \qquad K_i(\mathbf{q},\mathbf{p}) = \frac{H(\mathbf{p})}{c^2}q_i + \frac{\partial\chi(|\mathbf{p}|)}{\partial p_i}
+  \end{equation}
+  の形に限られる．
+  \item \textbf{勾配形正準変換による自然同型 $\eta:\rho\xRightarrow{\sim}\rho_0$ と $\Quant$ への持ち上げ $\widehat{\eta}$}：動径ポテンシャル $\Psi(r)$ を
+  \begin{equation}\label{eq:Psi_def}
+    \Psi'(r) := \frac{c^2}{H(r)}\,\chi'(r) \qquad (r=|\mathbf{p}|)
+  \end{equation}
+  により定めると，正準座標シフト
+  \begin{equation}\label{eq:eta_M}
+    \eta(\mathbf{q},\mathbf{p}) := \bigl(\mathbf{q} + \nabla_{\mathbf{p}}\Psi(|\mathbf{p}|),\; \mathbf{p}\bigr) = \left(\mathbf{q} + \frac{c^2}{H(\mathbf{p})}\nabla_{\mathbf{p}}\chi(|\mathbf{p}|),\; \mathbf{p}\right)
+  \end{equation}
+  はシンプレクトモルフィズムであり，標準実現 $\rho_0$（$\chi\equiv 0$）に対しすべての $g\in\mathrm{ISO}^+(1,3)$ で
+  \begin{equation}\label{eq:intertwining}
+    \rho_0(g)\circ\eta = \eta\circ\rho(g)
+  \end{equation}
+  を満たす．さらに $\eta^*\theta_0 - \theta_0 = \dd S_\eta$（$S_\eta(\mathbf{p}) := \Psi(|\mathbf{p}|) - \mathbf{p}\cdot\nabla_{\mathbf{p}}\Psi(|\mathbf{p}|)$）より，$\eta$ は接続保存同型 $\widehat{\eta}(\mathbf{q},\mathbf{p},s):=(\eta(\mathbf{q},\mathbf{p}),\, e^{-iS_\eta(\mathbf{p})/\hbar}s)$ として $\Quant$ へ持ち上がり，一般の $\chi$ に対する $\rho_{\mathrm{pre}}$ の完備性・大域的積分可能性も $\widehat{\eta}$ との共役から従う．すなわち，各固定質量 $m>0$ ごとに $\rho$ は自然同型 $\eta:\rho\xRightarrow{\sim}\rho_0$ を除いて一意である．
+  \item 標準実現 $\rho_0$ 上でハミルトン方程式 $\mathbf{v}=\dot{\mathbf{Q}}=\{\mathbf{Q},H\}=\partial H/\partial\mathbf{p}=\mathbf{p}c^2/H$ を解くことにより $\mathbf{p}=\gamma m\mathbf{v}$ が一意に従う．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（1）$\{P_i,H\}=-\partial_{q_i}H=0$ および $\{J_i,H\}=0$ より $H=H(|\mathbf{p}|)$．次に $\{K_i,P_j\}=\partial_{q_j}K_i=(H/c^2)\delta_{ij}$ を積分して $K_i(\mathbf{q},\mathbf{p})=(H(\mathbf{p})/c^2)q_i + f_i(\mathbf{p})$．これを $\{K_i,H\}=p_i$ に代入すると $\frac{H}{c^2}\partial_{p_i}H=p_i$，すなわち $\partial_{p_i}(H^2)=2c^2p_i$ を得る．有質量・正エネルギー分岐（$m>0, H>0$）より $H(\mathbf{p})=\sqrt{\mathbf{p}^2c^2+m^2c^4}$ が一意に定まる．続いて $\partial_{p_k}H = c^2p_k/H$ を用いてブースト間括弧を計算すると，
+\[
+  \{K_i,K_j\} = \frac{H}{c^4}\left(q_j\partial_{p_i}H - q_i\partial_{p_j}H\right) + \frac{H}{c^2}\left(\partial_{p_i}f_j - \partial_{p_j}f_i\right)
+  = -\frac{1}{c^2}\epsilon_{ijk}J_k + \frac{H}{c^2}\left(\partial_{p_i}f_j - \partial_{p_j}f_i\right).
+\]
+式 \eqref{eq:poin_alg} より $\partial_{p_i}f_j-\partial_{p_j}f_i=0$ であり，$\mathbb{R}^3$ 上のPoincar\'eの補題から $f_i=\partial_{p_i}\chi(\mathbf{p})$ となる．さらに回転共変性 $\{J_i,K_j\}=\epsilon_{ijk}K_k$ により $\chi=\chi(|\mathbf{p}|)$ に限られる．
+
+（2）$\chi=\chi(r)$ と $H=H(r)$（$r=|\mathbf{p}|$）がともに動径関数であるため，式 \eqref{eq:Psi_def} の積分により定まる動径ポテンシャル $\Psi(r)$ が存在し，
+\[
+  \frac{\partial \Psi(|\mathbf{p}|)}{\partial p_i} = \Psi'(r)\frac{p_i}{r} = \frac{c^2}{H(r)}\chi'(r)\frac{p_i}{r} = \frac{c^2}{H(\mathbf{p})}\frac{\partial \chi(|\mathbf{p}|)}{\partial p_i}
+\]
+となる．ゆえに $\eta(\mathbf{q},\mathbf{p})=(\mathbf{q}+\nabla_{\mathbf{p}}\Psi(|\mathbf{p}|),\mathbf{p})$ は運動量空間の勾配シフトであり，
+\[
+  \eta^*\omega_0 = \sum_{i=1}^3 \dd\left(q_i + \frac{\partial\Psi}{\partial p_i}\right)\wedge\dd p_i
+  = \omega_0 + \sum_{i,j=1}^3 \frac{\partial^2\Psi}{\partial p_i\partial p_j}\,\dd p_j\wedge\dd p_i = \omega_0
+\]
+（Hessian $\partial_{p_i}\partial_{p_j}\Psi$ の対称性と $\dd p_j\wedge\dd p_i$ の反対称性による消去）からシンプレクトモルフィズムである．さらに $\eta^*\theta_0 - \theta_0 = -\sum_i p_i\,\dd(\partial_{p_i}\Psi) = \dd\bigl(\Psi - \mathbf{p}\cdot\nabla_{\mathbf{p}}\Psi\bigr) = \dd S_\eta$ ゆえ，$\widehat{\eta}(\mathbf{q},\mathbf{p},s) = (\eta(\mathbf{q},\mathbf{p}),\, e^{-iS_\eta/\hbar}s)$ は $\widehat{\eta}^*\alpha_0 = \alpha_0$ を満たす．全10生成子の引き戻しを計算すると，$\eta^*P_i=P_i$，$\eta^*H=H$，$\eta^*\mathbf{J}=(\mathbf{q}+\nabla_{\mathbf{p}}\Psi)\times\mathbf{p}=\mathbf{q}\times\mathbf{p}=\mathbf{J}$（$\nabla_{\mathbf{p}}\Psi \parallel \mathbf{p}$ のため外積が0），および $\eta^*K^{(0)}_i=\frac{H}{c^2}(q_i+\partial_{p_i}\Psi)=K_i$ が成立する．したがって $\eta_*X_{J_X}=X_{J_X^{(0)}}$ かつ $\widehat{\eta}_*\widehat{X}_{J_X}=\widehat{X}_{J_X^{(0)}}$ となり，定理 \ref{thm:palais} における標準実現の完備性と一意性から，一般の $\chi$ の流れの完備性と式 \eqref{eq:intertwining}（および $\Quant$ 側での $\rho_{\mathrm{pre}}^{(0)}(g)\circ\widehat{\eta}=\widehat{\eta}\circ\rho_{\mathrm{pre}}(g)$）が従う．（3）は $\rho_0$ 上で $\mathbf{v}=\partial H/\partial\mathbf{p}=\mathbf{p}c^2/\sqrt{\mathbf{p}^2c^2+m^2c^4}$ を $\mathbf{p}$ について解いて直ちに従う．
+\end{proof}
+
+%======================================================================
+\section{GalileiからPoincaréへの展開と \texorpdfstring{$c\to\infty$}{c -> infinity} 極限の階層的整理}
+%======================================================================
+
+非相対論極限 $c\to\infty$ において10次元群と11次元群の次元混同を避け，かつ古典極限と前量子化極限の境界を明確にするため，次の3つの階層を厳密に分離する：
+\begin{enumerate}
+  \item \textbf{11次元Lie代数のInönü--Wigner収縮（代数レベル）}：Inönü--Wigner収縮 \cite{inonu1953} はLie代数の次元を保存するため，10次元ポアンカレ代数 $\lie{poin}(3)$ に自明な中心生成子 $M$ を加えた\textbf{11次元直和Lie代数 $\lie{poin}(3)\oplus\mathbb{R}M$}を出発点とし，$H_{\mathrm{kin}}:=H-c^2M$ と基底変換したうえで $c\to\infty$ をとる．このとき $[K_i,P_j]=\delta_{ij}(H_{\mathrm{kin}}/c^2+M)\to\delta_{ij}M$ となり，11次元Bargmann代数 $\lie{barg}(3)$ が得られる．
+  \item \textbf{10次元商群上の古典ハミルトン流の一様収束（$\Symp$ レベル）}：古典相空間 $(M_0,\omega_0)$ 上ではBargmann中心 $M$ が恒等写像として作用するため，$\rho_{\Barg}:\mathbf{B}\mathrm{Barg}(3)\to\Symp$ は中心を商に落とした\textbf{10次元商群 $\mathrm{Gal}(3)=\mathrm{Barg}(3)/\mathbb{R}$ 上の作用 $\bar{\rho}_{\Barg}:\mathbf{B}\mathrm{Gal}(3)\to\Symp$} へ降下する．これにより，古典的な流れの収束はともに10次元のLie群 $\mathrm{ISO}^+(1,3)$ と $\mathrm{Gal}(3)$ の間で比較できる．ここで指数写像 $\exp_c:\mathbb{R}^{10}\to\mathrm{ISO}^+(1,3)$ および $\exp_{\mathrm{Gal}}:\mathbb{R}^{10}\to\mathrm{Gal}(3)$ について，\textbf{単位元近傍では局所座標（局所微分同相）を与え}，一方\textbf{任意のコンパクト集合 $B\subset\mathbb{R}^{10}$ 上では各 $X\in B$ に対応する1パラメータ部分群の時間1流を定める}（命題 \ref{prop:flow_convergence}）．
+  \item \textbf{前量子化圏 $\Quant$ での収束および圏論的極限 $\varprojlim$ との区別}：命題 \ref{prop:flow_convergence} が示すのはあくまで古典シンプレクティック圏 $\Symp$ 上での流れの収束である．前量子化円束 $Y_0$ 上ではBargmann中心による位相作用 $s\mapsto e^{-im\zeta/\hbar}s$ が残るため，$\Quant$ 上の収束まで論じるには中心パラメータ $\zeta\in\mathbb{R}$ を含む11次元群 $\mathrm{ISO}^+(1,3)\times\mathbb{R}$ と $\mathrm{Barg}(3)$ の比較を別途定式化する必要がある．また $c\to\infty$ は実パラメータに関する解析的極限であり，圏間の関手でも普遍錘による圏論的極限（$\varprojlim$）でもない（図 \ref{fig:contraction_ja} の破線矢印）．
+\end{enumerate}
+
+\begin{proposition}[10次元商群上の古典ハミルトン流の一様収束（$\Symp$）]\label{prop:flow_convergence}
+固定質量 $m>0$ に対し，任意のコンパクトなパラメータ集合 $B\subset\mathbb{R}^{10}$ と任意のコンパクトな初期値集合 $K\subset T^*\mathbb{R}^3$ をとる．ここで $H_{\mathrm{kin},c}:=H_c-mc^2$ は，11次元の基底変換 $H-c^2M$ に固定質量表現 $J_M\equiv m$ を適用した生成関数である．古典相空間では定数項 $-mc^2$ のハミルトンベクトル場が消える（$X_{H_c-mc^2}=X_{H_c}$）ため，10次元ポアンカレ群の時間並進作用と同一の古典流を与え，10次元群上の比較は中心方向を商に落とした後の作用として理解する．$\exp_c:\mathbb{R}^{10}\to\mathrm{ISO}^+(1,3)$ および $\exp_{\mathrm{Gal}}:\mathbb{R}^{10}\to\mathrm{Gal}(3)$ は各 $X=(\boldsymbol{\theta},\mathbf{a},\tau,\mathbf{u})\in\mathbb{R}^{10}$ に対する1パラメータ部分群の時刻 $s=1$ の元（単位元近傍では局所座標）を表す．このとき $c\to\infty$ の極限で，シンプレクトモルフィズムが誘導する作用写像は任意のコンパクト集合 $(X,(\mathbf{q}_0,\mathbf{p}_0))\in B\times K$ 上で一様収束する（圏 $\Symp$ 自体に位相を入れるものではなく，多様体 $M_0$ 上の作用写像としての解析的収束である）：
+\begin{equation}\label{eq:flow_conv}
+  \rho_{\Poin,c}(\exp_c X)(\mathbf{q}_0,\mathbf{p}_0) \longrightarrow \bar{\rho}_{\Barg}(\exp_{\mathrm{Gal}} X)(\mathbf{q}_0,\mathbf{p}_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$c\ge c_0>0$ を固定し，$X=(\boldsymbol{\theta},\mathbf{a},\tau,\mathbf{u})\in B$ に対応する生成関数 $J_X^{(c)} = \boldsymbol{\theta}\cdot\mathbf{J} + \mathbf{a}\cdot\mathbf{P} + \tau H_{\mathrm{kin},c} + \mathbf{u}\cdot\mathbf{K}^{\mathrm{rel}}_c$ のハミルトン常微分方程式（$s\in[0,1]$）を書き下すと，
+\[
+  \frac{\dd\mathbf{p}}{\dd s} = \boldsymbol{\theta}\times\mathbf{p} - \frac{H_c(\mathbf{p})}{c^2}\mathbf{u}, \qquad
+  \frac{\dd\mathbf{q}}{\dd s} = \boldsymbol{\theta}\times\mathbf{q} + \mathbf{a} + \tau\frac{c^2\mathbf{p}}{H_c(\mathbf{p})} + (\mathbf{u}\cdot\mathbf{q})\frac{\mathbf{p}}{H_c(\mathbf{p})}
+\]
+である（ここで $H_c(\mathbf{p})=\sqrt{\mathbf{p}^2c^2+m^2c^4}$）．任意の $\mathbf{p}\in\mathbb{R}^3$ と $c\ge c_0$ に対し，不等式
+\[
+  \frac{H_c(\mathbf{p})}{c^2} \le m + \frac{|\mathbf{p}|}{c} \le m + \frac{|\mathbf{p}|}{c_0}, \qquad
+  \left|\frac{c^2\mathbf{p}}{H_c(\mathbf{p})}\right| \le \frac{|\mathbf{p}|}{m}, \qquad
+  \left|\frac{\mathbf{p}}{H_c(\mathbf{p})}\right| \le \frac{1}{c} \le \frac{1}{c_0}
+\]
+が成り立つ．回転項は動径成分に直交するため $\frac{\dd}{\dd s}|\mathbf{p}| \le |\mathbf{u}|\bigl(m + |\mathbf{p}|/c_0\bigr)$ を得て，Gronwallの不等式より $|\mathbf{p}(s)|$ は $s\in[0,1]$，$(X,(\mathbf{q}_0,\mathbf{p}_0))\in B\times K$，$c\ge c_0$ について一様に有界である（上界 $P_{\max}$）．これを用いて位置方程式を評価すると $\frac{\dd}{\dd s}|\mathbf{q}| \le |\mathbf{a}| + |\tau|\frac{P_{\max}}{m} + \frac{|\mathbf{u}|}{c_0}|\mathbf{q}|$ となり，再びGronwallの不等式から $|\mathbf{q}(s)|$ も一様に有界である．したがってすべての軌道 $(\mathbf{q}_c(s),\mathbf{p}_c(s))$（$s\in[0,1],\; c\ge c_0$）は共通のコンパクト集合 $K'\subset T^*\mathbb{R}^3$ 内に留まる．
+
+$K'$ 上で $H_{\mathrm{kin},c}(\mathbf{p}) = \frac{\mathbf{p}^2}{m + \sqrt{m^2+\mathbf{p}^2/c^2}} \to \frac{\mathbf{p}^2}{2m}$ および $K_i^{\mathrm{rel},c} = \frac{H_c(\mathbf{p})}{c^2}q_i \to mq_i$ は2階微分まで一様に収束するため，ベクトル場 $X_{J_X^{(c)}}$ は $B\times K'$ 上で $\bar{\rho}_{\Barg}$ の生成ベクトル場 $X_{J_X^{\mathrm{cl}}}$ へ一様収束し，かつ $K'$ 上で $c\ge c_0$ に依らない共通のLipschitz定数 $L$ をもつ．よって解の差に対するGronwallの不等式から，$s=1$ での時間発展写像について式 \eqref{eq:flow_conv} の一様収束が従う．
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(154,54)
+  \put(0,34){\colorbox{primary!8}{\framebox(56,14){\shortstack{\small $\mathbf{B}\mathrm{ISO}^+(1,3)$（10次元群，$m>0$）\\[-1pt]\scriptsize 収縮用は11次元代数 $\lie{poin}(3)\oplus\mathbb{R}M$}}}}
+  \put(98,34){\colorbox{primary!8}{\framebox(52,14){\shortstack{$\Symp$ $(T^*\mathbb{R}^3, \omega_0)$\\[-1pt]\footnotesize 古典シンプレクティック相空間}}}}
+  \put(2,2){\colorbox{primary!8}{\framebox(54,14){\shortstack{$\mathbf{B}\mathrm{Gal}(3)$（$\mathrm{Barg}(3)/\mathbb{R}$）\\[-1pt]\footnotesize 10D 商群（古典中心は自明）}}}}
+  \put(58,42){\vector(1,0){38}}
+  \put(61,44){\footnotesize $\rho_{\Poin,c}$：$\mathbf{p}=\gamma m\mathbf{v}$}
+  \put(59,37){\scriptsize $H=\sqrt{\mathbf{p}^2c^2+m^2c^4}$}
+  % Dashed vertical arrow for non-functorial contraction
+  \qbezier[10](29,33)(29,26)(29,20)
+  \put(29,22){\vector(0,-1){3}}
+  \put(31,26){\footnotesize $c\to\infty$ 収縮（非関手）}
+  \put(31,21){\scriptsize $(H_{\mathrm{kin}}=H-mc^2)$}
+  \put(58,10){\vector(2,1){44}}
+  \put(84,14){\footnotesize $\bar{\rho}_{\Barg}$：$\mathbf{p}=m\mathbf{v}$}
+  \put(84,9){\scriptsize $H_{\mathrm{kin}}=\mathbf{p}^2/(2m)$}
+\end{picture}
+\caption{古典相空間 $M_0$ 上での $c\to\infty$ 極限の構図．縦の破線矢印は非関手的なInönü--Wigner収縮（代数レベルでは11次元 $\lie{poin}(3)\oplus\mathbb{R}M\to\lie{barg}(3)$）を表し，シンプレクトモルフィズムが誘導する10次元作用写像は任意のコンパクト集合 $B\times K$ 上で $\rho_{\Poin,c}(\exp_c X)\to\bar{\rho}_{\Barg}(\exp_{\mathrm{Gal}} X)$ と一様収束する（$\Quant$ 上の位相収束は別途11次元の比較を要する）．}
+\label{fig:contraction_ja}
+\end{figure}
+
+%======================================================================
+\section{量子力学への展望：\texorpdfstring{$\Quant\to\Hilb$}{Quant -> Hilb} と非零質量粒子の射影表現}
+%======================================================================
+
+本節は完成した量子化の構成ではなく，本ノートの古典・前量子化枠組みから量子力学へ至る\textbf{今後の展望および課題}を整理するものである．Groenewold--van Hoveの定理により相空間上の任意関数の量子化には障害があるが，有限次元の力学的対称性Lie代数（$\lie{barg}(3)$ または $\lie{poin}(3)$）に制限すれば，前量子化圏 $\Quant$ からヒルベルト空間とユニタリ作用素の圏 $\Hilb$ へ進む方向性が見通せる．ただし，圏を機械的に置き換えるだけで量子化関手が自動的に構成されるわけではなく，実際には(1) 偏極・量子化スキーム（幾何学的量子化やWeyl量子化など）の選択，(2) 非有界自己共役作用素 $\hat{J}_X$ の共通稠密定義域とNelsonの解析的ベクトル条件（強連続ユニタリ表現への積分可能性）の検証が必要である．これらが満たされるとき，式 \eqref{eq:inf_functor} は交換子関係
+\begin{equation}\label{eq:quantum_comm_ja}
+  [\hat{J}_X, \hat{J}_Y] = i\hbar \hat{J}_{[X,Y]}
+\end{equation}
+へ引き継がれる．
+
+ここで議論を\textbf{非零質量（$m>0$）の物理的粒子表現}に限定して見ると，図 \ref{fig:lifting_square_ja} の上辺 $p:\mathbf{B}\mathrm{Barg}(3)\to\mathbf{B}\mathrm{Gal}(3)$ は量子力学において明快な意味をもつ．非相対論の有質量粒子では，群論的な中心拡大 $\mathrm{Barg}(3)\to\mathrm{Gal}(3)$ が表現レベルで非自明に検出され，$\mathrm{Gal}(3)$ の作用はヒルベルト空間上に非自明な位相因子 $\omega(g_1,g_2)\in U(1)$ を伴う射影ユニタリ表現として現れ，中心拡大 $\mathrm{Barg}(3)$ へ持ち上げることで通常の強連続ユニタリ表現（$\hat{M}=m\hat{I}$）として統一的に扱える（なお，$m=0$ 表現や一般の射影表現全体については別途の分類が必要であり，本ノートの射程外とする）．一方，相対論の有質量粒子では $H^2(\lie{poin}(3);\mathbb{R})=0$ が実Lie代数レベルで中心拡大を必要としないことを示し，普遍被覆群 $\mathbb{R}^{1,3}\rtimes SL(2,\mathbb{C})$ の有質量ユニタリ表現（Wigner分類）の理論へ接続する \cite{souriau1997,desaxce2026}．
+
+\begin{thebibliography}{9}
+\bibitem{rizzuti2022}
+L. M. Gaio and B. F. Rizzuti, ``A Categorical View on the Principle of Relativity,'' \emph{Reports on Mathematical Physics} \textbf{92}, 291--307 (2023), doi:10.1016/S0034-4877(23)00081-2; \href{https://arxiv.org/abs/2205.15408}{arXiv:2205.15408}.
+
+\bibitem{souriau1997}
+J.-M. Souriau, \emph{Structure of Dynamical Systems: A Symplectic View of Physics}, Progress in Mathematics Vol. 149, Birkhäuser Boston (1997).
+
+\bibitem{inonu1953}
+E. Inönü and E. P. Wigner, ``On the Contraction of Groups and Their Representations,'' \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{39}(6), 510--524 (1953), doi:10.1073/pnas.39.6.510.
+
+\bibitem{palais1957}
+R. S. Palais, \emph{A Global Formulation of the Lie Theory of Transformation Groups}, Memoirs of the American Mathematical Society, No. 22, American Mathematical Society, Providence, RI (1957).
+
+\bibitem{desaxce2026}
+G. de Saxcé and C.-M. Marle, ``Presentation of Jean-Marie Souriau's book \emph{Structure des systèmes dynamiques},'' \emph{Comptes Rendus. Mécanique} \textbf{354}, 735--759 (2026), doi:10.5802/crmeca.368.
+
+\bibitem{jordan2016}
+T. F. Jordan, ``Bracket relations for relativity groups,'' \emph{Am. J. Phys.} \textbf{84}(11), 869--879 (2016), doi:10.1119/1.4962234; \href{https://arxiv.org/html/0810.4637v4}{arXiv:0810.4637}.
+\end{thebibliography}
+
+\end{document}
