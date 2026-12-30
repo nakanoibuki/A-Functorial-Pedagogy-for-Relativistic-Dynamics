@@ -80,7 +80,7 @@
 
 \small
 \textbf{このプリントのねらい：}
-本論文は，バラバラに学びがちな「慣性系の座標変換（運動学）」「時空対称性群」「ハミルトン力学」を，\textbf{持ち上げ四角形}という1枚の図式で結びつけ，相対論的運動量 $\mathbf{p}=\gamma m\mathbf{v}$ を「相対論的質量」や衝突思考実験なしに導くことを目指しています．
+本論文は，バラバラに学びがちな「慣性系の座標変換（運動学）」「時空対称性群」「ハミルトン力学」を，\textbf{持ち上げ図式}という1枚の図式で結びつけ，相対論的運動量 $\mathbf{p}=\gamma m\mathbf{v}$ を「相対論的質量」や衝突思考実験なしに導くことを目指しています．
 表面では未知の専門語を既習の解析力学・特殊相対論の言葉に翻訳し，裏面では3つの短い計算で論文の核心を先に体感します．
 
 \sechead{1}{既習の言葉 $\leftrightarrow$ 論文の言葉 対応表}
@@ -90,12 +90,12 @@
   \toprule
   \textbf{\sffamily\color{primary}既習の概念（学部1〜3年）} & \textbf{\sffamily\color{primary}論文での用語・記号} & \textbf{\sffamily\color{primary}一言イメージ} \\
   \midrule
-  正準変換 & シンプレクトモルフィズム $\phi$ & $\omega_0=\sum_i \dd q_i\wedge\dd p_i$ を保つ写像（$\phi^*\omega_0=\omega_0$） \\
+  正準変換 & シンプレクティック同相写像 $\phi$ & $\omega_0=\sum_i \dd q_i\wedge\dd p_i$ を保つ写像（$\phi^*\omega_0=\omega_0$） \\
   ポアソン括弧・ハミルトン流 & $\iota_{X_f}\omega_0=\dd f$，$\{f,g\}=X_g(f)$ & 観測量 $f$ を正準変換の生成子として読む記法 \\
   慣性座標系 $O$ どうしの変換全体 & pair groupoid $\Kcal$（対象集合 $\mathcal{O}$） & 始点・終点が合う変換だけ合成できる構造 \\
-  対称性群 $G$（ガリレイ／ポアンカレ） & 1対象圏 $\mathbf{B}G$ & 対象1つ，射が群の元 $g\in G$ である圏 \\
+  対称性群 $G$（ガリレイ／ポアンカレ） & 対象が1つの圏 $\mathbf{B}G$ & 対象1つ，射が群の元 $g\in G$ である圏 \\
   基準系を替えて表現し直す操作 & 自然同型 $\eta:\rho\xRightarrow{\sim}\rho_0$ & 対称性作用 $\rho(g)$ と両立する正準変換 \\
-  波動関数の位相（$e^{i\phi}$）の自由度 & 前量子化円束 $\Quant$ & 相空間に $U(1)$ ファイバーを足した空間 \\
+  波動関数の位相（$e^{i\phi}$）の自由度 & 前量子化 $U(1)$ 主束 $\Quant$ & 相空間に $U(1)$ ファイバーを足した空間 \\
   \bottomrule
 \end{tabularx}
 \vspace{2pt}
@@ -109,7 +109,7 @@
   \put(2,34){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 時空対称性：$\BGkin$\\[-1pt]\footnotesize $\mathrm{Gal}(3)$ / $\mathrm{ISO}^+(1,3)$（10次元）}}}}
   \put(102,34){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 力学的対称性：$\BGdyn$\\[-1pt]\footnotesize $\mathrm{Barg}(3)$（11次元） / $\mathrm{ISO}^+(1,3)$}}}}
   \put(2,3){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 運動学：pair groupoid $\Kcal$\\[-1pt]\footnotesize 慣性座標系 $\mathcal{O}$ と変換 $\varphi_{O'O}$}}}}
-  \put(102,3){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 力学：$\Quant\xrightarrow{U}\Symp$\\[-1pt]\footnotesize 円束 $Y_0$（古典忘却で $T^*\mathbb{R}^3$）}}}}
+  \put(102,3){\colorbox{softbg}{\framebox(52,13){\shortstack{\small\sffamily\bfseries 力学：$\Quant\xrightarrow{U}\Symp$\\[-1pt]\footnotesize $U(1)$ 主束 $Y_0$（$U$ による像 $T^*\mathbb{R}^3$）}}}}
 
   \put(100,40.5){\vector(-1,0){44}}
   \put(60,42.5){\footnotesize $p$（中心拡大の射影）}
@@ -143,7 +143,7 @@
   \item \textbf{非相対論でなぜ11次元 $\mathrm{Barg}(3)$ が要るのか：}
   ガリレイ群そのもののLie代数では $[K_i,P_j]=0$ です．ここに規格化コサイクル $\Sigma_0(K_i,P_j)=\delta_{ij}$ で中心生成子 $M$ を足した11次元代数 $\lie{barg}(3)$（$[K_i,P_j]=\delta_{ij}M$）を作り，個々の粒子の実現で $J_M\equiv m>0$ と置いて初めて質量 $m$ が現れます．
   \item \textbf{なぜ古典相空間 $\Symp$ だけでは見えないのか：}
-  定数関数 $f\equiv m$ は微分すると $0$ なので，古典的なハミルトンベクトル場が消えてしまいます（$X_m=0$）．そこで位相の自由度 $U(1)$ を足した前量子化円束 $\Quant$ へ持ち上げると，$\widehat{X}_m = -(m/\hbar)\partial_\phi$ として\textbf{中心が非自明な位相回転 $s\mapsto e^{-im\zeta/\hbar}s$ として現れ}，$\rho_{\mathrm{pre}}$ が $p$ を経由できない「真の持ち上げ四角形」が姿を現します．
+  定数関数 $f\equiv m$ は微分すると $0$ なので，古典的なハミルトンベクトル場が消えてしまいます（$X_m=0$）．そこで位相の自由度 $U(1)$ を足した前量子化 $U(1)$ 主束 $\Quant$ へ持ち上げると，$\widehat{X}_m = -(m/\hbar)\partial_\phi$ として\textbf{中心が非自明な位相回転 $s\mapsto e^{-im\zeta/\hbar}s$ として現れ}，$\rho_{\mathrm{pre}}$ が $p$ を経由できない「真の持ち上げ図式」が姿を現します．
   \item \textbf{相対論でなぜ $G_{\mathrm{dyn}}=G_{\mathrm{kin}}$ に潰れるのか：}
   右辺にすでにエネルギー $H$ が現れ，しかも $H^2(\lie{poin}(3);\mathbb{R})=0$ より実Lie代数の非自明な中心拡大は存在しません．そのため自由スピン0粒子では上辺が恒等射（$p=\mathrm{id}$）となり，四角形が三角形に潰れます．
 \end{itemize}
@@ -156,7 +156,7 @@
     \begin{itemize}
       \item \textbf{シンプレクティック形式と括弧}：$\theta_0 = -\sum_{i=1}^3 p_i\,\dd q_i$，$\omega_0 = \dd\theta_0 = \sum_{i=1}^3 \dd q_i\wedge\dd p_i$，$\iota_{X_f}\omega_0 = +\dd f$，
       $\{f,g\} = \omega_0(X_f,X_g) = X_g(f) = \sum_{i=1}^3\!\left(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right)$．基本括弧は $\{q_i,p_j\}=\delta_{ij}$，時間発展は $\dot{f}=\{f,H\}$．
-      \item \textbf{左群作用と基本ベクトル場}：$X^\#(y)=\left.\frac{\dd}{\dd t}\right|_{t=0}\exp(tX)\cdot y$ とおくと $[X^\#,Y^\#]=-[X,Y]^\#$．本規約では $[X_f,X_g]=-X_{\{f,g\}}$ なので，古典相空間上では $X^\#=X_{J_X}$（前量子化円束 $Y_0$ 上では $X^\#=\widehat{X}_{J_X}$）と置くことが $\{J_X,J_Y\}=J_{[X,Y]}$ と符号を含めて厳密に整合します．
+      \item \textbf{左群作用と基本ベクトル場}：$X^\#(y)=\left.\frac{\dd}{\dd t}\right|_{t=0}\exp(tX)\cdot y$ とおくと $[X^\#,Y^\#]=-[X,Y]^\#$．本規約では $[X_f,X_g]=-X_{\{f,g\}}$ なので，古典相空間上では $X^\#=X_{J_X}$（前量子化 $U(1)$ 主束 $Y_0$ 上では $X^\#=\widehat{X}_{J_X}$）と置くことが $\{J_X,J_Y\}=J_{[X,Y]}$ と符号を含めて厳密に整合します．
       \item \textbf{4元ベクトルと計量}：$\eta=\mathrm{diag}(+1,-1,-1,-1)$，$x^\mu=(ct,\mathbf{x})$，$p^\mu=(H/c,\mathbf{p})$，$p_\mu=\eta_{\mu\nu}p^\nu=(H/c,-\mathbf{p})$．これにより $p_\mu\,\dd x^\mu = -\mathbf{p}\cdot\dd\mathbf{x} + H\,\dd t$ となります．
     \end{itemize}
     \vspace{2pt}
@@ -205,7 +205,7 @@ $1+1$ 次元（$p_y=p_z=0$）で，系 $O$ の時刻 $t=0$ に位置 $q$・運�
   \item \textbf{問2：} (a) $t'=0\implies ct=x\tanh\varphi$ を $x=q+vt$ に代入すると $x\bigl(1-\frac{v}{c}\tanh\varphi\bigr)=q$．$x'=\frac{x}{\cosh\varphi}$ と合わせると $q'=\frac{q}{\cosh\varphi-(v/c)\sinh\varphi}$．さらに $v/c=cp/H$ を用いれば分母は $\frac{H\cosh\varphi-cp\sinh\varphi}{H}=\frac{H'}{H}$．
   (b) $G$ に沿う連立方程式 $\frac{\dd p}{\dd\lambda}=-\varphi\frac{H}{c}$，$\frac{\dd(H/c)}{\dd\lambda}=-\varphi p$ の $\lambda=1$ の解が $p'=p\cosh\varphi-(H/c)\sinh\varphi$，$H'=H\cosh\varphi-cp\sinh\varphi$．$K_x=\frac{H}{c^2}q$ が保存するため $q'=\frac{H}{H'}q$ が即座に従う．$v=0$ では $H'=\gamma H$ より $q'=q/\gamma$（ローレンツ収縮）を再現する．
   \item \textbf{問3：} (a) $\chi'(p)$ は $p$ のみの関数なので $\{p,\chi'(p)\}=\{H(p),\chi'(p)\}=0$ となり括弧関係は不変．
-  (b) $\{q+\Psi'(p),p\}=1$ より正準変換．さらに $K^{(0)}(\eta(q,p))=\frac{H}{c^2}\bigl(q+\frac{c^2}{H}\chi'(p)\bigr)=\frac{H}{c^2}q+\chi'(p)=K(q,p)$．3次元では「$\{K_i,K_j\}=-\frac{1}{c^2}\epsilon_{ijk}J_k$」から渦なし条件 $\partial_{p_i}f_j-\partial_{p_j}f_i=0$ が出て $f_i=\partial_{p_i}\chi(|\mathbf{p}|)$ と決まるのが本編の定理です．
+  (b) $\{q+\Psi'(p),p\}=1$ より正準変換．さらに $K^{(0)}(\eta(q,p))=\frac{H}{c^2}\bigl(q+\frac{c^2}{H}\chi'(p)\bigr)=\frac{H}{c^2}q+\chi'(p)=K(q,p)$．3次元では「$\{K_i,K_j\}=-\frac{1}{c^2}\epsilon_{ijk}J_k$」から積分可能条件 $\partial_{p_i}f_j-\partial_{p_j}f_i=0$ が出て $f_i=\partial_{p_i}\chi(|\mathbf{p}|)$ と決まるのが本編の定理です．
 \end{itemize}
 
 \sechead{5}{つまずいた箇所別の最小限リファレンス}
@@ -229,7 +229,7 @@ $1+1$ 次元（$p_y=p_z=0$）で，系 $O$ の時刻 $t=0$ に位置 $q$・運�
   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
     \vspace{2pt}
     {\color{primary}\sffamily\bfseries おすすめの読み方：}
-    まず本プリントの問1〜問3を解き，本編は \textbf{EJP稿 Example 3.1 $\to$ 一意性定理と $\mathbf{p}=\gamma m\mathbf{v}$（EJP稿 第4節／日本語ノート 第5節） $\to$ 持ち上げ四角形と $\Quant$（第1〜3節） $\to$ $c\to\infty$ 極限（EJP稿 第5節／日本語ノート 第6節）} の順で読むと，数式の動機を見失わずに全体像をつかめます．
+    まず本プリントの問1〜問3を解き，本編は \textbf{EJP稿 Example 3.1 $\to$ 一意性定理と $\mathbf{p}=\gamma m\mathbf{v}$（EJP稿 第4節／日本語ノート 第5節） $\to$ 持ち上げ図式と $\Quant$（第1〜3節） $\to$ $c\to\infty$ 極限（EJP稿 第5節／日本語ノート 第6節）} の順で読むと，数式の動機を見失わずに全体像をつかめます．
     \vspace{2pt}
   \end{minipage}%
 }

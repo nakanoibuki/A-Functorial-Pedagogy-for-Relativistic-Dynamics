@@ -28,7 +28,7 @@ Key results:
 
 ## 概要（日本語）
 
-本リポジトリは、平坦時空上の自由スピン0有質量粒子（$m > 0$）を題材に、「慣性座標系の運動学（pair groupoid $\mathcal{K}$）」「時空対称性（$\mathbf{B}G_{\mathrm{kin}}$）」「力学的対称性（$\mathbf{B}G_{\mathrm{dyn}}$）」「前量子化／シンプレクティック力学（$\mathbf{Quant} \xrightarrow{U} \mathbf{Symp}$）」の4領域を1枚の持ち上げ四角形（Lifting Diagram）として統一的に記述する教育的論文ドラフトおよび厳密数学ノート、学部生向け導入プリントを収録しています。
+本リポジトリは、平坦時空上の自由スピン0有質量粒子（$m > 0$）を題材に、「慣性座標系の運動学（pair groupoid $\mathcal{K}$）」「時空対称性（$\mathbf{B}G_{\mathrm{kin}}$）」「力学的対称性（$\mathbf{B}G_{\mathrm{dyn}}$）」「前量子化／シンプレクティック力学（$\mathbf{Quant} \xrightarrow{U} \mathbf{Symp}$）」の4領域を1枚の持ち上げ図式（Lifting Diagram）として統一的に記述する教育的論文ドラフトおよび厳密数学ノート、学部生向け導入プリントを収録しています。
 
 ## Contents / 収録ファイル
 
